@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>【网络流&amp;字符串hash】拯救亚特兰蒂斯 | 地灵殿旧址</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta property="og:type" content="article">
+<meta property="og:title" content="【网络流&amp;字符串hash】拯救亚特兰蒂斯">
+<meta property="og:url" content="https://salty-frankenstein.github.io/history/2018/05/27/%E3%80%90%E7%BD%91%E7%BB%9C%E6%B5%81-%E5%AD%97%E7%AC%A6%E4%B8%B2hash%E3%80%91%E6%8B%AF%E6%95%91%E4%BA%9A%E7%89%B9%E5%85%B0%E8%92%82%E6%96%AF/index.html">
+<meta property="og:site_name" content="地灵殿旧址">
+<meta property="og:locale">
+<meta property="article:published_time" content="2018-05-27T01:26:06.000Z">
+<meta property="article:modified_time" content="2019-08-02T05:17:36.435Z">
+<meta property="article:author" content="Frankenstein">
+<meta property="article:tag" content="OI">
+<meta property="article:tag" content="图论">
+<meta property="article:tag" content="字符串">
+<meta property="article:tag" content="网络流">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/history/atom.xml" title="地灵殿旧址" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/history/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/history/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/history/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/history/" id="logo">地灵殿旧址</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/history/" id="subtitle">你确定要看？</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/history/">Home</a>
+        
+          <a class="main-nav-link" href="/history/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/history/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Suche"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Suche"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://salty-frankenstein.github.io/history"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-【网络流-字符串hash】拯救亚特兰蒂斯" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/history/2018/05/27/%E3%80%90%E7%BD%91%E7%BB%9C%E6%B5%81-%E5%AD%97%E7%AC%A6%E4%B8%B2hash%E3%80%91%E6%8B%AF%E6%95%91%E4%BA%9A%E7%89%B9%E5%85%B0%E8%92%82%E6%96%AF/" class="article-date">
+  <time class="dt-published" datetime="2018-05-27T01:26:06.000Z" itemprop="datePublished">2018-05-27</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/history/categories/OI/">OI</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      【网络流&amp;字符串hash】拯救亚特兰蒂斯
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <hr>
+<span id="more"></span>
+<p>&#x2F;&#x2F;&#x2F;&#x2F;题目描述&#x2F;&#x2F;&#x2F;&#x2F;<br>Bug魔王派出了N种怪物来入侵亚特兰蒂斯，聪明的亚特兰蒂斯国王Cubic预先得知了Bug魔王的阴谋，并了解到每种怪物都对应一种剑术和一种法术，这种怪物可以被对应的剑术打败也可以被对应的法术打败。不同的怪物可能对应不同的剑术和法术，而一种剑术或法术可以击败多种怪物。只要Cubic得到某怪物的信息，他就可以知道对应的剑术和法术，不会只知其一。<br>令国王感到欣慰的是亚特兰蒂斯最优秀的剑术师Xixi和最优秀的法术师Haha决定挺身而出，保卫国家。但问题是他们并不会这些特定的剑术和法术，必须抓紧时间学习。由于学习新剑术或新法术需要闭关，为防止Bug魔王偷袭，必须留下一个负责看守，因此两人不能同时学习。学习一种剑术或一种法术的时间都是1。现在的问题是他们到底需要学习那些剑术和法术，才能在最短的时间内拥有打败所有怪物的能力呢？<br>聪明的Cubic国王也发愁了，于是他决定聘请更聪明的你为亚特兰蒂斯的顶级技术顾问（相当于副科级），来帮他解决这个问题，全靠你了。<br>输入格式：输入有多组数据。对于每组数据：<br>第1行是3个整数      P（1&lt;&#x3D;P&lt;&#x3D;10000），N（0&lt;&#x3D;N&lt;&#x3D;500）和M（0&lt;&#x3D;M&lt;&#x3D;500），分别表示怪物、剑术和法术的种数。接下来P行，每行一个字符串，分别表示P种怪物的名字。<br>再接下来N+M行，表示一种剑术或法术的信息。前N行是剑术，后M行是法术。对于每一行，首先是一个字符串，表示剑术或法术的名字；然后是一个非负整数K(K&lt;&#x3D;P),表示这种剑术或法术可以击败的怪物种数；然后就是K个字符串，表示K种怪物的名字。这些怪物都在上面的P种怪物之内。<br>所有的字符串都只由字母和连字符（-）组成,长度不超过15。两个字符串以空格隔开。所有字符串都不相同。<br>最后1行有3个-1，表示输入结束。<br>输出格式：对于每组数据，输出一个整数，表示要拥有打败所有怪物的能力所需要的最少时间。如果无法打败所有的怪物，输出“Poor Atlantis!”。<br>Savior.in<br>5 3 2<br>ant<br>rocking<br>kinfkong<br>savior<br>magicpig<br>AlongNineSword 2 ant kinfkong<br>HuaShanSword 2 rocking savior<br>TaijiSword 1 magicpig<br>Wind_walk 3 ant rocking magicpig<br>Blade-storm 2 kinfkong savior<br>-1 -1 -1</p>
+<p>Savior.out  </p>
+<p>2  </p>
+<hr>
+<p>一开始想的是建两幅图，分别是剑和怪，法术和怪的匹配，然后再跑两遍最大流，至少要全部覆盖，然后找两个之中最小的输出。<br>然而怪是1~10000个，节点数就非常大了。<br>因此引入概念：最小覆盖点集。我们可以将剑术放一边，法术放另一边，两边有共同的怪即为边，求最少的点，使得所有的边都覆盖。而最小覆盖点集等于最大匹配，只需求一边最大匹配即可。<br>然而，此题还涉及一个字符串hash。需要把怪，剑，法的名称转化为一定范围内的数值进行操作。由于怪物数据较大，冲突的情况很多。因此考虑怪物使用不用的hash算法。虽然十分暴力的挨个尝试了素数，又用了300多mb内存，才终于过了最后两个点。<br>只能算80分了   </p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;memory.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="type">unsigned</span> <span class="type">long</span> <span class="type">long</span> ull;</span><br><span class="line"><span class="type">int</span> p,n,m; </span><br><span class="line"><span class="type">const</span> <span class="type">int</span> MAXN=<span class="number">6908</span>;</span><br><span class="line"><span class="comment">//const int MAXM=2005;</span></span><br><span class="line"><span class="type">int</span> g[MAXN][MAXN],y[MAXN],link[MAXN];</span><br><span class="line"><span class="type">int</span> monlist[<span class="number">10005</span>]=&#123;<span class="number">0</span>&#125;,</span><br><span class="line">    swolist[MAXN]=&#123;<span class="number">0</span>&#125;,</span><br><span class="line">    maglist[MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">monster</span>&#123;</span></span><br><span class="line">    <span class="type">int</span> magic[<span class="number">501</span>];</span><br><span class="line">    <span class="type">int</span> sword[<span class="number">501</span>];</span><br><span class="line">    <span class="type">int</span> pm,ps;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">monster</span> <span class="title">mon</span>[38834]=</span>&#123;<span class="number">0</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">find</span><span class="params">(<span class="type">int</span> sw)</span>&#123;</span><br><span class="line">    <span class="type">int</span> i,ma;</span><br><span class="line">    <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=m;i++)&#123;</span><br><span class="line">        ma=maglist[i];</span><br><span class="line">        <span class="keyword">if</span>(g[sw][ma]&amp;&amp;!y[ma])&#123;</span><br><span class="line">            y[ma]=<span class="number">1</span>;</span><br><span class="line">            <span class="keyword">if</span>(link[ma]==<span class="number">0</span>||find(link[ma]))&#123;</span><br><span class="line">                link[ma]=sw;</span><br><span class="line">                <span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">        </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">//string hash</span></span><br><span class="line"></span><br><span class="line">ull base=<span class="number">131</span>;</span><br><span class="line">ull mod=<span class="number">6907</span>;</span><br><span class="line">ull <span class="title function_">hashs</span><span class="params">(<span class="type">char</span> s[])</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="type">int</span> len=<span class="built_in">strlen</span>(s);</span><br><span class="line">    ull ans=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;len;i++)</span><br><span class="line">        ans=(ans*base+(ull)s[i])%mod;</span><br><span class="line">    <span class="keyword">return</span> ans;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">ull monmod=<span class="number">38833</span>;</span><br><span class="line">ull <span class="title function_">monhashs</span><span class="params">(<span class="type">char</span> s[])</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="type">int</span> len=<span class="built_in">strlen</span>(s);</span><br><span class="line">    ull ans=<span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i=<span class="number">0</span>;i&lt;len;i++)</span><br><span class="line">        ans=(ans*base+(ull)s[i])%monmod;</span><br><span class="line">    <span class="keyword">return</span> ans;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span>&#123;</span><br><span class="line">    FILE *fin,*fout;</span><br><span class="line">    <span class="type">int</span> i,j,k,t2,nowmo,nowsw,nowma,endflag,ans;</span><br><span class="line">    <span class="type">char</span> t[<span class="number">20</span>];</span><br><span class="line">    fin=fopen(<span class="string">&quot;savior.in&quot;</span>,<span class="string">&quot;r&quot;</span>);</span><br><span class="line">    fout=fopen(<span class="string">&quot;savior.out&quot;</span>,<span class="string">&quot;w&quot;</span>);</span><br><span class="line">    <span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">        <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%d%d%d&quot;</span>,&amp;p,&amp;n,&amp;m);</span><br><span class="line">        <span class="keyword">if</span>(p==<span class="number">-1</span>)<span class="keyword">break</span>;</span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=p;i++)&#123;</span><br><span class="line">            <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">            nowmo=monhashs(t);</span><br><span class="line">            monlist[i]=nowmo;</span><br><span class="line">        &#125;<span class="comment">//monster</span></span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=p;i++)&#123;</span><br><span class="line">            nowmo=monlist[i];</span><br><span class="line">            mon[nowmo].ps=<span class="number">0</span>;</span><br><span class="line">            mon[nowmo].pm=<span class="number">0</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=n;i++)&#123;</span><br><span class="line">            <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">            nowsw=hashs(t);</span><br><span class="line">            swolist[i]=nowsw;</span><br><span class="line">            <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%d&quot;</span>,&amp;t2);</span><br><span class="line">            <span class="keyword">for</span>(j=<span class="number">1</span>;j&lt;=t2;j++)&#123;</span><br><span class="line">                <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">                nowmo=monhashs(t);</span><br><span class="line">                mon[nowmo].sword[mon[nowmo].ps]=nowsw;</span><br><span class="line">                mon[nowmo].ps++;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;<span class="comment">//sword</span></span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=m;i++)&#123;</span><br><span class="line">            <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">            nowma=hashs(t);</span><br><span class="line">            maglist[i]=nowma;</span><br><span class="line">            <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%d&quot;</span>,&amp;t2);</span><br><span class="line">            <span class="keyword">for</span>(j=<span class="number">1</span>;j&lt;=t2;j++)&#123;</span><br><span class="line">                <span class="built_in">fscanf</span>(fin,<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">                nowmo=monhashs(t);</span><br><span class="line">                mon[nowmo].magic[mon[nowmo].pm]=nowma;</span><br><span class="line">                mon[nowmo].pm++;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;<span class="comment">//magic</span></span><br><span class="line">        </span><br><span class="line">        <span class="comment">//build graph</span></span><br><span class="line">        endflag=<span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> fmon=<span class="number">0</span>;</span><br><span class="line">        <span class="built_in">memset</span>(g,<span class="number">0</span>,<span class="keyword">sizeof</span>(g));</span><br><span class="line">        <span class="built_in">memset</span>(link,<span class="number">0</span>,<span class="keyword">sizeof</span>(link));</span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=p;i++)&#123;</span><br><span class="line">            fmon=<span class="number">0</span>;</span><br><span class="line">            nowmo=monlist[i];</span><br><span class="line">            <span class="keyword">for</span>(j=<span class="number">0</span>;j&lt;mon[nowmo].ps;j++)</span><br><span class="line">                <span class="keyword">for</span>(k=<span class="number">0</span>;k&lt;mon[nowmo].pm;k++)&#123;</span><br><span class="line">                    g[mon[nowmo].sword[j]][mon[nowmo].magic[k]]=<span class="number">1</span>;</span><br><span class="line">                    fmon=<span class="number">1</span>;</span><br><span class="line">                &#125;</span><br><span class="line">            <span class="keyword">if</span>(fmon)endflag++;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">if</span>(endflag&lt;p)&#123;</span><br><span class="line">            <span class="built_in">fprintf</span>(fout,<span class="string">&quot;Poor Atlantis!\n&quot;</span>);</span><br><span class="line">            <span class="keyword">continue</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        ans=<span class="number">0</span>;</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=n;i++)&#123;</span><br><span class="line">            <span class="built_in">memset</span>(y,<span class="number">0</span>,<span class="keyword">sizeof</span>(y));</span><br><span class="line">            <span class="keyword">if</span>(find(swolist[i]))ans++;</span><br><span class="line">        &#125;</span><br><span class="line">    </span><br><span class="line">        <span class="built_in">fprintf</span>(fout,<span class="string">&quot;%d\n&quot;</span>,ans);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    fclose(fin);</span><br><span class="line">    fclose(fout);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<hr>
+<p>5.29更新<br>感谢FLX菊苣提点，更新了C++版本，使用了STL的map，效率惊人……%%%%%</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;memory.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;map&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">int</span> p,n,m; </span><br><span class="line"><span class="type">const</span> <span class="type">int</span> MAXN=<span class="number">2005</span>;</span><br><span class="line"><span class="comment">//const int MAXM=2005;</span></span><br><span class="line"><span class="type">int</span> g[MAXN][MAXN],y[MAXN],link[MAXN];</span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">monster</span>&#123;</span><br><span class="line">    <span class="type">int</span> magic[<span class="number">501</span>];</span><br><span class="line">    <span class="type">int</span> sword[<span class="number">501</span>];</span><br><span class="line">    <span class="type">int</span> pm,ps;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">monster</span> mon[<span class="number">10005</span>]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">find</span><span class="params">(<span class="type">int</span> sw)</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> i,ma;</span><br><span class="line">    <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=m;i++)&#123;</span><br><span class="line">        ma=i*<span class="number">2</span><span class="number">+1</span>;</span><br><span class="line">        <span class="keyword">if</span>(g[sw][ma]&amp;&amp;!y[ma])&#123;</span><br><span class="line">            y[ma]=<span class="number">1</span>;</span><br><span class="line">            <span class="keyword">if</span>(link[ma]==<span class="number">0</span>||<span class="built_in">find</span>(link[ma]))&#123;</span><br><span class="line">                link[ma]=sw;</span><br><span class="line">                <span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">        </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">map&lt;string,<span class="type">int</span>&gt; strmon,strswo,strmag;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> i,j,k,t2,nowmo,nowsw,nowma,endflag,ans;</span><br><span class="line">    <span class="type">char</span> t[<span class="number">20</span>];</span><br><span class="line">    <span class="keyword">while</span>(<span class="number">1</span>)&#123;</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d%d%d&quot;</span>,&amp;p,&amp;n,&amp;m);</span><br><span class="line">        <span class="keyword">if</span>(p==<span class="number">-1</span>)<span class="keyword">break</span>;</span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=p;i++)&#123;</span><br><span class="line">            <span class="built_in">scanf</span>(<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">            strmon[t]=i;</span><br><span class="line">        &#125;<span class="comment">//monster</span></span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=p;i++)&#123;</span><br><span class="line">            mon[i].ps=<span class="number">0</span>;</span><br><span class="line">            mon[i].pm=<span class="number">0</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=n;i++)&#123;</span><br><span class="line">            <span class="built_in">scanf</span>(<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">            strswo[t]=i*<span class="number">2</span>;</span><br><span class="line">            <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;t2);</span><br><span class="line">            <span class="keyword">for</span>(j=<span class="number">1</span>;j&lt;=t2;j++)&#123;</span><br><span class="line">                <span class="built_in">scanf</span>(<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">                nowmo=strmon[t];</span><br><span class="line">                mon[nowmo].sword[mon[nowmo].ps]=i*<span class="number">2</span>;</span><br><span class="line">                mon[nowmo].ps++;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;<span class="comment">//sword</span></span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=m;i++)&#123;</span><br><span class="line">            <span class="built_in">scanf</span>(<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">            strmag[t]=i*<span class="number">2</span><span class="number">+1</span>;</span><br><span class="line">            <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;t2);</span><br><span class="line">            <span class="keyword">for</span>(j=<span class="number">1</span>;j&lt;=t2;j++)&#123;</span><br><span class="line">                <span class="built_in">scanf</span>(<span class="string">&quot;%s&quot;</span>,t);</span><br><span class="line">                nowmo=strmon[t];</span><br><span class="line">                mon[nowmo].magic[mon[nowmo].pm]=i*<span class="number">2</span><span class="number">+1</span>;</span><br><span class="line">                mon[nowmo].pm++;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;<span class="comment">//magic</span></span><br><span class="line">        </span><br><span class="line">        <span class="comment">//build graph</span></span><br><span class="line">        endflag=<span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> fmon=<span class="number">0</span>;</span><br><span class="line">        <span class="built_in">memset</span>(g,<span class="number">0</span>,<span class="built_in">sizeof</span>(g));</span><br><span class="line">        <span class="built_in">memset</span>(link,<span class="number">0</span>,<span class="built_in">sizeof</span>(link));</span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=p;i++)&#123;</span><br><span class="line">            fmon=<span class="number">0</span>;</span><br><span class="line">            <span class="keyword">for</span>(j=<span class="number">0</span>;j&lt;mon[i].ps;j++)</span><br><span class="line">                <span class="keyword">for</span>(k=<span class="number">0</span>;k&lt;mon[i].pm;k++)&#123;</span><br><span class="line">                    g[mon[i].sword[j]][mon[i].magic[k]]=<span class="number">1</span>;</span><br><span class="line">                    fmon=<span class="number">1</span>;</span><br><span class="line">                &#125;</span><br><span class="line">            <span class="keyword">if</span>(fmon)endflag++;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">if</span>(endflag&lt;p)&#123;</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;Poor Atlantis!\n&quot;</span>);</span><br><span class="line">            <span class="keyword">continue</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        ans=<span class="number">0</span>;</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=n;i++)&#123;</span><br><span class="line">            <span class="built_in">memset</span>(y,<span class="number">0</span>,<span class="built_in">sizeof</span>(y));</span><br><span class="line">            <span class="keyword">if</span>(<span class="built_in">find</span>(i*<span class="number">2</span>))ans++;</span><br><span class="line">        &#125;</span><br><span class="line">    </span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d\n&quot;</span>,ans);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://salty-frankenstein.github.io/history/2018/05/27/%E3%80%90%E7%BD%91%E7%BB%9C%E6%B5%81-%E5%AD%97%E7%AC%A6%E4%B8%B2hash%E3%80%91%E6%8B%AF%E6%95%91%E4%BA%9A%E7%89%B9%E5%85%B0%E8%92%82%E6%96%AF/" data-id="cuidIPGjWBmTD80ndpNtopw6O" data-title="【网络流&amp;字符串hash】拯救亚特兰蒂斯" class="article-share-link"><span class="fa fa-share">Teilen</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/OI/" rel="tag">OI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E5%9B%BE%E8%AE%BA/" rel="tag">图论</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" rel="tag">字符串</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" rel="tag">网络流</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/history/2018/06/03/%E3%80%90%E5%B0%8F%E8%AF%BE%E5%A0%82%E3%80%91%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Neuer</strong>
+      <div class="article-nav-title">
+        
+          【小课堂】参考答案
+        
+      </div>
+    </a>
+  
+  
+    <a href="/history/2018/05/27/%E3%80%90%E6%A8%A1%E6%9D%BF%E3%80%91%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Älter</strong>
+      <div class="article-nav-title">【模板】匈牙利算法</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Kategorien</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/history/categories/OI/">OI</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%B0%8F%E8%AF%BE%E5%A0%82/">小课堂</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">开发笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/C/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/DirectX/" rel="tag">DirectX</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" rel="tag">Fr2D开发笔记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI/" rel="tag">OI</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" rel="tag">OI游记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Tarjan/" rel="tag">Tarjan</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/bfs/" rel="tag">bfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/dfs/" rel="tag">dfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" rel="tag">二分图匹配</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" rel="tag">二分答案</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%88%86%E5%9D%97/" rel="tag">分块</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" rel="tag">前向星</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" rel="tag">前缀和</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" rel="tag">动态规划</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" rel="tag">匈牙利算法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%BA%E9%97%B4DP/" rel="tag">区间DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag">图形学</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E8%AE%BA/" rel="tag">图论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%A0%86/" rel="tag">堆</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" rel="tag">字符串</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AF%B9%E6%8B%8D/" rel="tag">对拍</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" rel="tag">并查集</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" rel="tag">归并排序</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" rel="tag">快速幂</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%90%9C%E7%B4%A2/" rel="tag">搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%99%E7%A8%8B/" rel="tag">教程</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%B0%E8%AE%BA/" rel="tag">数论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" rel="tag">最小生成树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" rel="tag">最短路</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E8%AE%B0/" rel="tag">杂记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E9%A2%98/" rel="tag">杂题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91/" rel="tag">树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E5%BD%A2DP/" rel="tag">树形DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" rel="tag">树状数组</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%8B%9F/" rel="tag">模拟</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%9D%BF/" rel="tag">模板</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" rel="tag">线段树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" rel="tag">网络流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" rel="tag">记忆化搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%80%92%E5%BD%92/" rel="tag">递归</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%A2%98%E5%BA%93/" rel="tag">题库</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" rel="tag">高精度</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/history/tags/C/" style="font-size: 18.18px;">C++</a> <a href="/history/tags/DirectX/" style="font-size: 12.73px;">DirectX</a> <a href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" style="font-size: 12.73px;">Fr2D开发笔记</a> <a href="/history/tags/OI/" style="font-size: 20px;">OI</a> <a href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" style="font-size: 10.91px;">OI游记</a> <a href="/history/tags/Tarjan/" style="font-size: 10px;">Tarjan</a> <a href="/history/tags/bfs/" style="font-size: 10px;">bfs</a> <a href="/history/tags/dfs/" style="font-size: 11.82px;">dfs</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" style="font-size: 10.91px;">二分图匹配</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" style="font-size: 10px;">二分答案</a> <a href="/history/tags/%E5%88%86%E5%9D%97/" style="font-size: 10px;">分块</a> <a href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" style="font-size: 10px;">前向星</a> <a href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" style="font-size: 10.91px;">前缀和</a> <a href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" style="font-size: 16.36px;">动态规划</a> <a href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" style="font-size: 10px;">匈牙利算法</a> <a href="/history/tags/%E5%8C%BA%E9%97%B4DP/" style="font-size: 10.91px;">区间DP</a> <a href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" style="font-size: 12.73px;">图形学</a> <a href="/history/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 14.55px;">图论</a> <a href="/history/tags/%E5%A0%86/" style="font-size: 10px;">堆</a> <a href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" style="font-size: 12.73px;">字符串</a> <a href="/history/tags/%E5%AF%B9%E6%8B%8D/" style="font-size: 10px;">对拍</a> <a href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" style="font-size: 12.73px;">并查集</a> <a href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" style="font-size: 10px;">归并排序</a> <a href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" style="font-size: 10px;">快速幂</a> <a href="/history/tags/%E6%90%9C%E7%B4%A2/" style="font-size: 12.73px;">搜索</a> <a href="/history/tags/%E6%95%99%E7%A8%8B/" style="font-size: 17.27px;">教程</a> <a href="/history/tags/%E6%95%B0%E8%AE%BA/" style="font-size: 11.82px;">数论</a> <a href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" style="font-size: 10px;">最小生成树</a> <a href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" style="font-size: 10px;">最短路</a> <a href="/history/tags/%E6%9D%82%E8%AE%B0/" style="font-size: 13.64px;">杂记</a> <a href="/history/tags/%E6%9D%82%E9%A2%98/" style="font-size: 12.73px;">杂题</a> <a href="/history/tags/%E6%A0%91/" style="font-size: 10px;">树</a> <a href="/history/tags/%E6%A0%91%E5%BD%A2DP/" style="font-size: 10px;">树形DP</a> <a href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" style="font-size: 10px;">树状数组</a> <a href="/history/tags/%E6%A8%A1%E6%8B%9F/" style="font-size: 10.91px;">模拟</a> <a href="/history/tags/%E6%A8%A1%E6%9D%BF/" style="font-size: 19.09px;">模板</a> <a href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" style="font-size: 15.45px;">线段树</a> <a href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" style="font-size: 11.82px;">网络流</a> <a href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" style="font-size: 10px;">记忆化搜索</a> <a href="/history/tags/%E9%80%92%E5%BD%92/" style="font-size: 11.82px;">递归</a> <a href="/history/tags/%E9%A2%98%E5%BA%93/" style="font-size: 10px;">题库</a> <a href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" style="font-size: 10px;">高精度</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archiv</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/12/">December 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/08/">August 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/07/">July 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/11/">November 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/10/">October 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/08/">August 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/07/">July 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/06/">June 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/05/">May 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/04/">April 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/03/">March 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/02/">February 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/01/">January 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2017/12/">December 2017</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">letzter Beitrag</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/history/2019/12/06/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91SICP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E5%BA%8F%EF%BC%89/">【杂记】SICP学习笔记（序）</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/">【Fr2D开发笔记】四、图形、位图和文本渲染</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/03/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/">【Fr2D开发笔记】三、Direct2D初始化</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89/">【Fr2D开发笔记】二、创建Window</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E8%AE%B0/">【杂记】博客搭建记</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2025 Frankenstein<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/history/" class="mobile-nav-link">Home</a>
+  
+    <a href="/history/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/history/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/history/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/history/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

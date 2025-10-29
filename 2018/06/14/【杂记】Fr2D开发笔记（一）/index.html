@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>【Fr2D开发笔记】一、FR2DCMD | 地灵殿旧址</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="GitHub传送：https:&#x2F;&#x2F;github.com&#x2F;salty-Frankenstein&#x2F;Fr2D   这大概算是我的第一个有规模的项目了。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【Fr2D开发笔记】一、FR2DCMD">
+<meta property="og:url" content="https://salty-frankenstein.github.io/history/2018/06/14/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89/index.html">
+<meta property="og:site_name" content="地灵殿旧址">
+<meta property="og:description" content="GitHub传送：https:&#x2F;&#x2F;github.com&#x2F;salty-Frankenstein&#x2F;Fr2D   这大概算是我的第一个有规模的项目了。">
+<meta property="og:locale">
+<meta property="og:image" content="https://cdn.luogu.org/upload/pic/21131.png">
+<meta property="og:image" content="https://cdn.luogu.org/upload/pic/21132.png">
+<meta property="og:image" content="https://www.z4a.net/images/2018/07/27/ezgif-5-a1b7479e05.gif">
+<meta property="og:image" content="https://cdn.luogu.org/upload/pic/21133.png">
+<meta property="og:image" content="https://cdn.luogu.org/upload/pic/21134.png">
+<meta property="og:image" content="https://cdn.luogu.org/upload/pic/21135.png">
+<meta property="article:published_time" content="2018-06-14T13:59:44.000Z">
+<meta property="article:modified_time" content="2020-06-28T12:45:51.265Z">
+<meta property="article:author" content="Frankenstein">
+<meta property="article:tag" content="DirectX">
+<meta property="article:tag" content="Fr2D开发笔记">
+<meta property="article:tag" content="图形学">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.luogu.org/upload/pic/21131.png">
+  
+    <link rel="alternate" href="/history/atom.xml" title="地灵殿旧址" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/history/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/history/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/history/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/history/" id="logo">地灵殿旧址</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/history/" id="subtitle">你确定要看？</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/history/">Home</a>
+        
+          <a class="main-nav-link" href="/history/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/history/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Suche"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Suche"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://salty-frankenstein.github.io/history"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-【杂记】Fr2D开发笔记（一）" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/history/2018/06/14/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89/" class="article-date">
+  <time class="dt-published" datetime="2018-06-14T13:59:44.000Z" itemprop="datePublished">2018-06-14</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/history/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">开发笔记</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      【Fr2D开发笔记】一、FR2DCMD
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>GitHub传送：<a target="_blank" rel="noopener" href="https://github.com/salty-Frankenstein/Fr2D">https://github.com/salty-Frankenstein/Fr2D</a>  </p>
+<p>这大概算是我的第一个有规模的项目了。   </p>
+<span id="more"></span>
+
+<p>之前就一直想试试计算机图形学以至于图像渲染引擎之类的原理，但受限于对Windows编程的不了解，一直没有进行。这次的更新其实是一个基于控制台程序的图形渲染测试（试水吧）。因此，起名为FR2DCMD，但内部的架构还是借鉴了Windows以及directx的实现（我自己的理解）。这也是我对项目开发和图形学的初次尝试，不论是从计算机图形学的理解上还是对整个较大的项目的架构的设计上都不免有不成熟之处。  </p>
+<p>因为只是开发笔记，不确定以后会不会有大的重构。</p>
+<p>以下是Fr2D的架构：<br> <img src="https://cdn.luogu.org/upload/pic/21131.png"><br> 由于是基于控制台，这里并没有处理硬件相关的优化，因此，效率也是可想而知的慢……</p>
+<h1 id="一、FRWIN"><a href="#一、FRWIN" class="headerlink" title="一、FRWIN"></a>一、FRWIN</h1><p> 基本的想法是用一个二维的字符阵列模拟像素。在此层，主要解决的问题是：   </p>
+<ul>
+<li>FRWIN对象的创建、屏幕分辨率</li>
+<li>建立像素坐标系</li>
+<li>显示，帧率控制、重绘</li>
+<li>消息循环系统、回调函数</li>
+<li>颜色支持、单像素绘制</li>
+</ul>
+<p>FRWIN内部是一个二维字符型数组，作为显示的缓冲区（尽管只有一帧的缓存……）。  </p>
+<p>所以，在FRWIN层的坐标仍然是i,j遍历的二维矩阵坐标。  </p>
+<p>对于显示，其实一直是此类引擎的要点，尤其是对于这个基于控制台的程序，输出速度是极慢的（基本上一帧的时间大部分是用在了显示上）。这里使用的是每一行puts的方法，这已经是我所能想到的最快的方法了……然而测试下来，在不做任何绘图，仅仅刷新的情况下也只能达到50fps。因此我设定缺省的fps为30，但也只给了渲染很大的压力，所以在之后的绘图中，经常有把帧率调到20甚至10的情况。  </p>
+<p>对于帧率控制，我没有使用中断，而是最蠢的sleep到下一帧，这也意味着在这段时间里，也将不能做任何绘图缓冲操作。  </p>
+<p>消息循环系统和类中的回调函数是我借鉴了winapi的实现，但这个实现方法十分科学，这样留出了两个接口对主程序的检查键盘事件和绘图操作的实现都十分方便、简洁。  </p>
+<p>对于颜色，我还是留了一定的可扩展性，定义了const char[8]，对应八种由浅到深的字符作为颜色（8bit颜色？），便于进一步的调色、着色器操作。  </p>
+<h1 id="二、FR2DCMD"><a href="#二、FR2DCMD" class="headerlink" title="二、FR2DCMD"></a>二、FR2DCMD</h1><p>首先，为了方便调用，这个类库的2D和3D部分采用了同名的对象和函数，以namespace FR2DCMD和FR3DCMD做区分。<br>FR2DCMD是我对二维图形绘制所做的类。作为绘制层，主要解决的问题是：  </p>
+<ul>
+<li>与win类对接</li>
+<li>像素坐标与坐标系坐标的转换</li>
+<li>调节显示比例</li>
+<li>定义原点坐标</li>
+<li>顶点类vertex（其实是结构体）</li>
+<li>绘制各种图形、光栅化   </li>
+<li>着色器</li>
+<li>二维坐标矩阵变换</li>
+</ul>
+<p>为了在win类上绘制，FR2D通过传递一个FRWIN的句柄实现对该对象的控制。  </p>
+<p>为了方便进一步的开发实现，我将i,j坐标与x,y坐标建立函数关系，既让使用时的坐标操作（x,y）变得方便、贴近数学定义，又可以在缓冲区中绘制像素。 </p>
+<p>由于字符界面的字符长款比并不是1:1的像素，按照1:1的绘制就会使图像变形。因此，需要根据当前显示的字符的长宽比进行调整。  </p>
+<p>借鉴directx，使用了结构体vertex储存顶点信息，包括(x,y)坐标和顶点颜色。  </p>
+<p>到了图形绘制阶段，一开始是拍脑袋使用的采样法，即对于每一个像素，与函数解析式比对，并描出像素。<br>我用这个方法成功地画出了圆。然而，它的复杂度太高，这样如果一帧有1000条线，仅有6.75fps。因此对于描绘直线，采用了“步进法”，将复杂度降到了O(n)级，经测试，20fps下至多可以画5000条线。  </p>
+<p>画线时，还需要根据顶点的颜色计算需要绘制的颜色，进行着色，这里是简单的取两个颜色的加权平均值。</p>
+<p>对于二维坐标的变换，目前实现了旋转，这里调用了我另一个库FRSL中的矩阵类，自认为它的功能还是比较完整的。<br> <img src="https://cdn.luogu.org/upload/pic/21132.png"> </p>
+<h1 id="三、FR3DCMD"><a href="#三、FR3DCMD" class="headerlink" title="三、FR3DCMD"></a>三、FR3DCMD</h1><p>到了3D阶段，由我仅有的一点directx印象，造出了这个轮子：</p>
+<ul>
+<li>与FR2D对接</li>
+<li>顶点类（其实还是结构体）</li>
+<li>创建顶点、索引缓存buffer</li>
+<li>3D到2D的投影</li>
+<li>三维坐标矩阵变换</li>
+</ul>
+<p>一开始我也想过是不是与FR2D是继承关系，发现不行，基本上要重新实现，因此开了3D的namespace，还是通过一个FR2D的句柄进行对接。  </p>
+<p>顶点类也只是加了个z坐标。</p>
+<p>顶点缓存也是我借鉴DirectX的实现。通过建立索引缓存实现对于顶点的重用，并做到集中绘制。</p>
+<p>3D中最大的不同就是要投影到2D，平行投影是首先舍弃的，因为没有立体感。这里我使用了点投影，需要在FR3D类注册时加上一个视点的距离。这样，对于每一个3D::vertex都可以通过矩阵变换得到2D::vertex的坐标，这样，再通过FR2D句柄调用2D绘图函数即可。  </p>
+<p>同样，3D图形也可以通过矩阵变换实现旋转。<br><img src="https://www.z4a.net/images/2018/07/27/ezgif-5-a1b7479e05.gif" alt="旋转"></p>
+<p> <img src="https://cdn.luogu.org/upload/pic/21133.png"> </p>
+<h1 id="四、导入模型"><a href="#四、导入模型" class="headerlink" title="四、导入模型"></a>四、导入模型</h1><p>在网上找到了经典的计算机图形学测试模型——犹他茶壶的stl文件。可喜的是，stl文件的储存方式是与FR3D的逻辑一致的，在我花了些工夫把文件读出来后，真的成功绘制出了一个旋转的茶壶——9438个顶点！而这、竟然是基于控制台程序实现的！效果还是很好的。<br> <img src="https://cdn.luogu.org/upload/pic/21134.png"><br> <img src="https://cdn.luogu.org/upload/pic/21135.png"> </p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://salty-frankenstein.github.io/history/2018/06/14/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89/" data-id="cuidJtbItN7V0bEtFUhLZcrAY" data-title="【Fr2D开发笔记】一、FR2DCMD" class="article-share-link"><span class="fa fa-share">Teilen</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/DirectX/" rel="tag">DirectX</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" rel="tag">Fr2D开发笔记</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag">图形学</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/history/2018/06/16/%E3%80%90%E5%B0%8F%E8%AF%BE%E5%A0%82%E3%80%91%E4%B8%89%E3%80%81%E8%BF%90%E7%AE%97%E7%AC%A6%E3%80%81%E8%A1%A8%E8%BE%BE%E5%BC%8F%E3%80%81%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Neuer</strong>
+      <div class="article-nav-title">
+        
+          【小课堂】三、运算符、表达式、分支结构
+        
+      </div>
+    </a>
+  
+  
+    <a href="/history/2018/06/08/%E3%80%90%E5%B0%8F%E8%AF%BE%E5%A0%82%E3%80%91%E4%BA%8C%E3%80%81%E6%A0%87%E8%AF%86%E7%AC%A6%E3%80%81%E4%BF%9D%E7%95%99%E5%AD%97%E3%80%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Älter</strong>
+      <div class="article-nav-title">【小课堂】二、标识符、保留字、数据类型</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Kategorien</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/history/categories/OI/">OI</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%B0%8F%E8%AF%BE%E5%A0%82/">小课堂</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">开发笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/C/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/DirectX/" rel="tag">DirectX</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" rel="tag">Fr2D开发笔记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI/" rel="tag">OI</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" rel="tag">OI游记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Tarjan/" rel="tag">Tarjan</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/bfs/" rel="tag">bfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/dfs/" rel="tag">dfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" rel="tag">二分图匹配</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" rel="tag">二分答案</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%88%86%E5%9D%97/" rel="tag">分块</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" rel="tag">前向星</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" rel="tag">前缀和</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" rel="tag">动态规划</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" rel="tag">匈牙利算法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%BA%E9%97%B4DP/" rel="tag">区间DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag">图形学</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E8%AE%BA/" rel="tag">图论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%A0%86/" rel="tag">堆</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" rel="tag">字符串</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AF%B9%E6%8B%8D/" rel="tag">对拍</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" rel="tag">并查集</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" rel="tag">归并排序</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" rel="tag">快速幂</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%90%9C%E7%B4%A2/" rel="tag">搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%99%E7%A8%8B/" rel="tag">教程</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%B0%E8%AE%BA/" rel="tag">数论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" rel="tag">最小生成树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" rel="tag">最短路</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E8%AE%B0/" rel="tag">杂记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E9%A2%98/" rel="tag">杂题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91/" rel="tag">树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E5%BD%A2DP/" rel="tag">树形DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" rel="tag">树状数组</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%8B%9F/" rel="tag">模拟</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%9D%BF/" rel="tag">模板</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" rel="tag">线段树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" rel="tag">网络流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" rel="tag">记忆化搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%80%92%E5%BD%92/" rel="tag">递归</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%A2%98%E5%BA%93/" rel="tag">题库</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" rel="tag">高精度</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/history/tags/C/" style="font-size: 18.18px;">C++</a> <a href="/history/tags/DirectX/" style="font-size: 12.73px;">DirectX</a> <a href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" style="font-size: 12.73px;">Fr2D开发笔记</a> <a href="/history/tags/OI/" style="font-size: 20px;">OI</a> <a href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" style="font-size: 10.91px;">OI游记</a> <a href="/history/tags/Tarjan/" style="font-size: 10px;">Tarjan</a> <a href="/history/tags/bfs/" style="font-size: 10px;">bfs</a> <a href="/history/tags/dfs/" style="font-size: 11.82px;">dfs</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" style="font-size: 10.91px;">二分图匹配</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" style="font-size: 10px;">二分答案</a> <a href="/history/tags/%E5%88%86%E5%9D%97/" style="font-size: 10px;">分块</a> <a href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" style="font-size: 10px;">前向星</a> <a href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" style="font-size: 10.91px;">前缀和</a> <a href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" style="font-size: 16.36px;">动态规划</a> <a href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" style="font-size: 10px;">匈牙利算法</a> <a href="/history/tags/%E5%8C%BA%E9%97%B4DP/" style="font-size: 10.91px;">区间DP</a> <a href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" style="font-size: 12.73px;">图形学</a> <a href="/history/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 14.55px;">图论</a> <a href="/history/tags/%E5%A0%86/" style="font-size: 10px;">堆</a> <a href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" style="font-size: 12.73px;">字符串</a> <a href="/history/tags/%E5%AF%B9%E6%8B%8D/" style="font-size: 10px;">对拍</a> <a href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" style="font-size: 12.73px;">并查集</a> <a href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" style="font-size: 10px;">归并排序</a> <a href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" style="font-size: 10px;">快速幂</a> <a href="/history/tags/%E6%90%9C%E7%B4%A2/" style="font-size: 12.73px;">搜索</a> <a href="/history/tags/%E6%95%99%E7%A8%8B/" style="font-size: 17.27px;">教程</a> <a href="/history/tags/%E6%95%B0%E8%AE%BA/" style="font-size: 11.82px;">数论</a> <a href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" style="font-size: 10px;">最小生成树</a> <a href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" style="font-size: 10px;">最短路</a> <a href="/history/tags/%E6%9D%82%E8%AE%B0/" style="font-size: 13.64px;">杂记</a> <a href="/history/tags/%E6%9D%82%E9%A2%98/" style="font-size: 12.73px;">杂题</a> <a href="/history/tags/%E6%A0%91/" style="font-size: 10px;">树</a> <a href="/history/tags/%E6%A0%91%E5%BD%A2DP/" style="font-size: 10px;">树形DP</a> <a href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" style="font-size: 10px;">树状数组</a> <a href="/history/tags/%E6%A8%A1%E6%8B%9F/" style="font-size: 10.91px;">模拟</a> <a href="/history/tags/%E6%A8%A1%E6%9D%BF/" style="font-size: 19.09px;">模板</a> <a href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" style="font-size: 15.45px;">线段树</a> <a href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" style="font-size: 11.82px;">网络流</a> <a href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" style="font-size: 10px;">记忆化搜索</a> <a href="/history/tags/%E9%80%92%E5%BD%92/" style="font-size: 11.82px;">递归</a> <a href="/history/tags/%E9%A2%98%E5%BA%93/" style="font-size: 10px;">题库</a> <a href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" style="font-size: 10px;">高精度</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archiv</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/12/">December 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/08/">August 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/07/">July 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/11/">November 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/10/">October 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/08/">August 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/07/">July 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/06/">June 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/05/">May 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/04/">April 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/03/">March 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/02/">February 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/01/">January 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2017/12/">December 2017</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">letzter Beitrag</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/history/2019/12/06/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91SICP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E5%BA%8F%EF%BC%89/">【杂记】SICP学习笔记（序）</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/">【Fr2D开发笔记】四、图形、位图和文本渲染</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/03/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/">【Fr2D开发笔记】三、Direct2D初始化</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89/">【Fr2D开发笔记】二、创建Window</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E8%AE%B0/">【杂记】博客搭建记</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2025 Frankenstein<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/history/" class="mobile-nav-link">Home</a>
+  
+    <a href="/history/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/history/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/history/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/history/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>【Fr2D开发笔记】四、图形、位图和文本渲染 | 地灵殿旧址</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="初始化了Direct2D之后，就可以开始绘制了。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【Fr2D开发笔记】四、图形、位图和文本渲染">
+<meta property="og:url" content="https://salty-frankenstein.github.io/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/index.html">
+<meta property="og:site_name" content="地灵殿旧址">
+<meta property="og:description" content="初始化了Direct2D之后，就可以开始绘制了。">
+<meta property="og:locale">
+<meta property="article:published_time" content="2019-08-04T03:02:13.000Z">
+<meta property="article:modified_time" content="2020-07-02T13:27:02.199Z">
+<meta property="article:author" content="Frankenstein">
+<meta property="article:tag" content="DirectX">
+<meta property="article:tag" content="Fr2D开发笔记">
+<meta property="article:tag" content="图形学">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/history/atom.xml" title="地灵殿旧址" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/history/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/history/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/history/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/history/" id="logo">地灵殿旧址</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/history/" id="subtitle">你确定要看？</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/history/">Home</a>
+        
+          <a class="main-nav-link" href="/history/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/history/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Suche"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Suche"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://salty-frankenstein.github.io/history"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-【杂记】Fr2D开发笔记（四）" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/" class="article-date">
+  <time class="dt-published" datetime="2019-08-04T03:02:13.000Z" itemprop="datePublished">2019-08-04</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/history/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">开发笔记</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      【Fr2D开发笔记】四、图形、位图和文本渲染
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>初始化了Direct2D之后，就可以开始绘制了。</p>
+<span id="more"></span>
+
+<h1 id="一、几何图元"><a href="#一、几何图元" class="headerlink" title="一、几何图元"></a>一、几何图元</h1><p>如上篇所示，绘制几何图形的方法都在RenderTarget对象中：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">virtual</span> <span class="type">void</span> <span class="title">DrawLine</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    D2D1_POINT_2F point0,</span></span></span><br><span class="line"><span class="params"><span class="function">    D2D1_POINT_2F point1,</span></span></span><br><span class="line"><span class="params"><span class="function">    [in] ID2D1Brush *brush,</span></span></span><br><span class="line"><span class="params"><span class="function">    FLOAT strokeWidth = <span class="number">1.0f</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    [in, optional] ID2D1StrokeStyle *strokeStyle = <span class="literal">NULL</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span> </span>= <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">DrawRectangle</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    [ref] <span class="type">const</span> D2D1_RECT_F &amp;rect,</span></span></span><br><span class="line"><span class="params"><span class="function">    [in] ID2D1Brush *brush,</span></span></span><br><span class="line"><span class="params"><span class="function">    FLOAT strokeWidth =<span class="number">1.0f</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    [in, optional] ID2D1StrokeStyle *strokeStyle = <span class="literal">NULL</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">DrawEllipse</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    [ref] <span class="type">const</span> D2D1_ELLIPSE &amp;ellipse,</span></span></span><br><span class="line"><span class="params"><span class="function">    [in] ID2D1Brush *brush,</span></span></span><br><span class="line"><span class="params"><span class="function">    FLOAT strokeWidth =<span class="number">1.0f</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    [in, optional] ID2D1StrokeStyle *strokeStyle = <span class="literal">NULL</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>;</span><br></pre></td></tr></table></figure>
+
+<p>等。</p>
+<p>其中，D2D提供结构体表示对应的图元，可以使用D2D1中的对应函数构造：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">D2D_RECT_F</span> &#123;</span><br><span class="line">    FLOAT left;</span><br><span class="line">    FLOAT top;</span><br><span class="line">    FLOAT right;</span><br><span class="line">    FLOAT bottom;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">D2D1_ELLIPSE</span> &#123;</span><br><span class="line">    D2D1_POINT_2F point;</span><br><span class="line">    FLOAT radiusX;</span><br><span class="line">    FLOAT radiusY;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function">D2D1_RECT_F <span class="title">RectF</span><span class="params">(FLOAT left = <span class="number">0.f</span>, FLOAT top = <span class="number">0.f</span>, FLOAT right = <span class="number">0.f</span>, FLOAT bottom = <span class="number">0.f</span>)</span></span>;</span><br><span class="line"><span class="function">D2D1_ELLIPSE <span class="title">Ellipse</span><span class="params">(<span class="type">const</span> D2D1_POINT_2F &amp;center, FLOAT radiusX, FLOAT radiusY)</span></span>;</span><br></pre></td></tr></table></figure>
+
+<p>如此，可将一些图形的绘制函数封装在Fr2D类：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Fr2D</span> &#123;	<span class="comment">//as a d2d render target</span></span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">	<span class="comment">// 略</span></span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">DrawLine</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom, <span class="type">float</span> width)</span></span>;</span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">DrawRectangle</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom, <span class="type">float</span> width)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">FillRectangle</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span></span>;</span><br><span class="line">	</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">DrawEllipse</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom, <span class="type">float</span> width)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">FillEllipse</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span></span>;</span><br><span class="line">    </span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">DrawTriangle</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> x1, <span class="type">float</span> y1, <span class="type">float</span> x2, <span class="type">float</span> y2, <span class="type">float</span> x3, <span class="type">float</span> y3, <span class="type">float</span> width)</span></span>;</span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">	HWND * hwndptr;</span><br><span class="line">	ID2D1Factory * d2dFactory;</span><br><span class="line">	ID2D1HwndRenderTarget* hdl;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::DrawLine</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom, <span class="type">float</span> width)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawLine</span>(D2D1::<span class="built_in">Point2F</span>(left, top), D2D1::<span class="built_in">Point2F</span>(right, bottom), fr2dbrush.<span class="built_in">GetBrush</span>(), width);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::DrawRectangle</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom, <span class="type">float</span> width)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawRectangle</span>(</span><br><span class="line">		D2D1::<span class="built_in">RectF</span>(left, top, right, bottom),</span><br><span class="line">		fr2dbrush.<span class="built_in">GetBrush</span>(),</span><br><span class="line">		width</span><br><span class="line">	);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::FillRectangle</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">FillRectangle</span>(</span><br><span class="line">		D2D1::<span class="built_in">RectF</span>(left, top, right, bottom),</span><br><span class="line">		fr2dbrush.<span class="built_in">GetBrush</span>()</span><br><span class="line">	);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::DrawEllipse</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom, <span class="type">float</span> width)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawEllipse</span>(</span><br><span class="line">		D2D1::<span class="built_in">Ellipse</span>(&#123; (left + right) / <span class="number">2</span>,(top + bottom) / <span class="number">2</span> &#125;, (right - left) / <span class="number">2</span>, (bottom - top) / <span class="number">2</span>),</span><br><span class="line">		fr2dbrush.<span class="built_in">GetBrush</span>(),</span><br><span class="line">		width</span><br><span class="line">	);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::FillEllipse</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">FillEllipse</span>(</span><br><span class="line">		D2D1::<span class="built_in">Ellipse</span>(&#123; (left + right) / <span class="number">2</span>,(top + bottom) / <span class="number">2</span> &#125;, (right - left) / <span class="number">2</span>, (bottom - top) / <span class="number">2</span>),</span><br><span class="line">		fr2dbrush.<span class="built_in">GetBrush</span>()</span><br><span class="line">	);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::DrawTriangle</span><span class="params">(Fr2DBrush &amp;fr2dbrush, <span class="type">float</span> x1, <span class="type">float</span> y1, <span class="type">float</span> x2, <span class="type">float</span> y2, <span class="type">float</span> x3, <span class="type">float</span> y3, <span class="type">float</span> width)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawLine</span>(D2D1::<span class="built_in">Point2F</span>(x1, y1), D2D1::<span class="built_in">Point2F</span>(x2, y2), fr2dbrush.<span class="built_in">GetBrush</span>(), width);</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawLine</span>(D2D1::<span class="built_in">Point2F</span>(x2, y2), D2D1::<span class="built_in">Point2F</span>(x3, y3), fr2dbrush.<span class="built_in">GetBrush</span>(), width);</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawLine</span>(D2D1::<span class="built_in">Point2F</span>(x3, y3), D2D1::<span class="built_in">Point2F</span>(x1, y1), fr2dbrush.<span class="built_in">GetBrush</span>(), width);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>即可使用Fr2D对象和Fr2DBrush对象绘制对应图形。</p>
+<h1 id="二、位图"><a href="#二、位图" class="headerlink" title="二、位图"></a>二、位图</h1><p>Direct2D的位图是基于WIC（Windows Image Component）来完成的，是基于COM组件的技术。WIC组件可以支持大部分图像格式的解码。</p>
+<h2 id="创建WIC位图"><a href="#创建WIC位图" class="headerlink" title="创建WIC位图"></a>创建WIC位图</h2><p>将WIC位图的创建封装至FrBitmap类：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">bool</span> <span class="title">FrBitmap::Create</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    ID2D1Bitmap * pBitmap;</span><br><span class="line">	IWICImagingFactory *pIWICFactory;</span><br><span class="line">	IWICBitmapDecoder *pDecoder;</span><br><span class="line">	IWICBitmapFrameDecode *pSource;</span><br><span class="line">	IWICStream *pStream;</span><br><span class="line">	IWICFormatConverter *pConverter;</span><br><span class="line">	IWICBitmapScaler *pScaler;</span><br><span class="line">    </span><br><span class="line">	HRESULT hr = S_OK;</span><br><span class="line">	pIWICFactory = <span class="literal">NULL</span>;</span><br><span class="line">	pDecoder = <span class="literal">NULL</span>;</span><br><span class="line">	pSource = <span class="literal">NULL</span>;</span><br><span class="line">	pStream = <span class="literal">NULL</span>;</span><br><span class="line">	pConverter = <span class="literal">NULL</span>;</span><br><span class="line">	pScaler = <span class="literal">NULL</span>;</span><br><span class="line">	hr = <span class="built_in">CoInitializeEx</span>(<span class="literal">NULL</span>, COINIT_MULTITHREADED);</span><br><span class="line">	hr = <span class="built_in">CoCreateInstance</span>(</span><br><span class="line">		CLSID_WICImagingFactory,</span><br><span class="line">		<span class="literal">NULL</span>,</span><br><span class="line">		CLSCTX_INPROC_SERVER,</span><br><span class="line">		IID_IWICImagingFactory,</span><br><span class="line">		(LPVOID*)&amp;pIWICFactory</span><br><span class="line">	);</span><br><span class="line"></span><br><span class="line">	hr = pIWICFactory-&gt;<span class="built_in">CreateDecoderFromFilename</span>(</span><br><span class="line">		picname.<span class="built_in">c_str</span>(),</span><br><span class="line">		<span class="literal">NULL</span>,</span><br><span class="line">		GENERIC_READ,</span><br><span class="line">		WICDecodeMetadataCacheOnLoad,</span><br><span class="line">		&amp;pDecoder</span><br><span class="line">	);</span><br><span class="line"></span><br><span class="line">	<span class="keyword">if</span> (<span class="built_in">SUCCEEDED</span>(hr))</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="comment">// Create the initial frame.</span></span><br><span class="line">		hr = pDecoder-&gt;<span class="built_in">GetFrame</span>(<span class="number">0</span>, &amp;pSource);</span><br><span class="line">		<span class="keyword">if</span> (<span class="built_in">FAILED</span>(hr)) &#123;</span><br><span class="line">			<span class="built_in">MessageBox</span>(<span class="literal">NULL</span>, _T(<span class="string">&quot;Draw 1failed!&quot;</span>), _T(<span class="string">&quot;Error&quot;</span>), <span class="number">0</span>);</span><br><span class="line">			<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="keyword">if</span> (<span class="built_in">SUCCEEDED</span>(hr))</span><br><span class="line">	&#123;</span><br><span class="line">		hr = pIWICFactory-&gt;<span class="built_in">CreateFormatConverter</span>(&amp;pConverter);</span><br><span class="line">		<span class="keyword">if</span> (<span class="built_in">FAILED</span>(hr)) &#123;</span><br><span class="line">			<span class="built_in">MessageBox</span>(<span class="literal">NULL</span>, _T(<span class="string">&quot;Draw 2failed!&quot;</span>), _T(<span class="string">&quot;Error&quot;</span>), <span class="number">0</span>);</span><br><span class="line">			<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	hr = pConverter-&gt;<span class="built_in">Initialize</span>(</span><br><span class="line">		pSource,</span><br><span class="line">		GUID_WICPixelFormat32bppPBGRA,</span><br><span class="line">		WICBitmapDitherTypeNone,</span><br><span class="line">		<span class="literal">NULL</span>,</span><br><span class="line">		<span class="number">0.f</span>,</span><br><span class="line">		WICBitmapPaletteTypeMedianCut</span><br><span class="line">	);</span><br><span class="line"></span><br><span class="line">	<span class="keyword">if</span> (<span class="built_in">FAILED</span>(hr)) &#123;</span><br><span class="line">		<span class="built_in">MessageBox</span>(<span class="literal">NULL</span>, _T(<span class="string">&quot;Draw 3failed!&quot;</span>), _T(<span class="string">&quot;Error&quot;</span>), <span class="number">0</span>);</span><br><span class="line">		<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>此处注意对多线程程序，创建时须使用参数CoInitializeEx(NULL, COINIT_MULTITHREADED);</p>
+<h2 id="Direct2D位图"><a href="#Direct2D位图" class="headerlink" title="Direct2D位图"></a>Direct2D位图</h2><p>TODO：此处的接口设计不科学，后应改成友元类实现。</p>
+<p>创建WIC位图后就可以创建Direct2D位图了。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">bool</span> <span class="title">Fr2D::CreateBitmap</span><span class="params">(FrBitmap &amp;bmp)</span> </span>&#123;</span><br><span class="line">	HRESULT hr;</span><br><span class="line">	hr = hdl-&gt;<span class="built_in">CreateBitmapFromWicBitmap</span>(</span><br><span class="line">		bmp.<span class="built_in">GetConverter</span>(),</span><br><span class="line">		<span class="literal">NULL</span>,</span><br><span class="line">		bmp.<span class="built_in">GetBitmapPtr</span>()</span><br><span class="line">	);</span><br><span class="line"></span><br><span class="line">	<span class="keyword">if</span> (<span class="built_in">FAILED</span>(hr)) &#123;</span><br><span class="line">		<span class="built_in">MessageBox</span>(<span class="literal">NULL</span>, _T(<span class="string">&quot;Draw 4failed!&quot;</span>), _T(<span class="string">&quot;Error&quot;</span>), <span class="number">0</span>);</span><br><span class="line">		<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	bmp.<span class="built_in">Release</span>();</span><br><span class="line">	<span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>其中的Release函数是释放使用的COM组件：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> SAFE_RELEASE(P) <span class="keyword">if</span>(P)&#123;P-&gt;Release() ; P = NULL ;&#125;</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">FrBitmap::Release</span><span class="params">()</span> </span>&#123;</span><br><span class="line">	<span class="built_in">SAFE_RELEASE</span>(pDecoder);</span><br><span class="line">	<span class="built_in">SAFE_RELEASE</span>(pSource);</span><br><span class="line">	<span class="built_in">SAFE_RELEASE</span>(pStream);</span><br><span class="line">	<span class="built_in">SAFE_RELEASE</span>(pConverter);</span><br><span class="line">	<span class="built_in">SAFE_RELEASE</span>(pScaler);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="绘制位图"><a href="#绘制位图" class="headerlink" title="绘制位图"></a>绘制位图</h2><p>全部创建完毕，就可以绘图了，绘制方法在RenderTarget中：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::DrawBitmap</span><span class="params">(FrBitmap &amp;bmp, <span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawBitmap</span>(</span><br><span class="line">		bmp.<span class="built_in">GetBitmap</span>(),</span><br><span class="line">		D2D1::<span class="built_in">RectF</span>(left, top, right, bottom)</span><br><span class="line">	);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h1 id="三、文本"><a href="#三、文本" class="headerlink" title="三、文本"></a>三、文本</h1><p>在Direct2D中，文本的绘制是通过DirectWrite来实现的，需要头文件Dwrite.h和静态库dwrite.lib。</p>
+<h2 id="初始化Dwrite"><a href="#初始化Dwrite" class="headerlink" title="初始化Dwrite"></a>初始化Dwrite</h2><p>Dwrite这块初始化是与Direct2D的Factory类无关的。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">FrText</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">	<span class="function"><span class="type">bool</span> <span class="title">Create</span><span class="params">(<span class="type">float</span> left = <span class="number">0.f</span>, <span class="type">float</span> top = <span class="number">0.f</span>, <span class="type">float</span> right = <span class="number">200.f</span>, <span class="type">float</span> bottom = <span class="number">200.f</span>)</span></span>;</span><br><span class="line">	<span class="function">IDWriteTextFormat* <span class="title">GetFormat</span><span class="params">()</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">SetRect</span><span class="params">(<span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span></span>;</span><br><span class="line"></span><br><span class="line">	D2D1_RECT_F layoutRect;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">	IDWriteFactory * pDWriteFactory;</span><br><span class="line">	IDWriteTextFormat* pTextFormat;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">FrText::Create</span><span class="params">(<span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span> </span>&#123;</span><br><span class="line">	<span class="built_in">DWriteCreateFactory</span>(</span><br><span class="line">		DWRITE_FACTORY_TYPE_SHARED,</span><br><span class="line">		__uuidof(IDWriteFactory),</span><br><span class="line">		<span class="built_in">reinterpret_cast</span>&lt;IUnknown**&gt;(&amp;pDWriteFactory));</span><br><span class="line"></span><br><span class="line">	HRESULT hr = pDWriteFactory-&gt;<span class="built_in">CreateTextFormat</span>(</span><br><span class="line">		<span class="string">L&quot;Arial&quot;</span>,</span><br><span class="line">		<span class="literal">NULL</span>,</span><br><span class="line">		DWRITE_FONT_WEIGHT_NORMAL,</span><br><span class="line">		DWRITE_FONT_STYLE_NORMAL,</span><br><span class="line">		DWRITE_FONT_STRETCH_NORMAL,</span><br><span class="line">		<span class="number">20.0f</span> * <span class="number">96.0f</span> / <span class="number">72.0f</span>,</span><br><span class="line">		<span class="string">L&quot;en-US&quot;</span>,</span><br><span class="line">		&amp;pTextFormat</span><br><span class="line">	);</span><br><span class="line"></span><br><span class="line">	layoutRect = D2D1::<span class="built_in">RectF</span>(left, top, right, bottom);</span><br><span class="line">	<span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function">IDWriteTextFormat* <span class="title">FrText::GetFormat</span><span class="params">()</span> </span>&#123;</span><br><span class="line">	<span class="keyword">return</span> pTextFormat;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">FrText::SetRect</span><span class="params">(<span class="type">float</span> left, <span class="type">float</span> top, <span class="type">float</span> right, <span class="type">float</span> bottom)</span> </span>&#123;</span><br><span class="line">	layoutRect.left = left;</span><br><span class="line">	layoutRect.top = top;</span><br><span class="line">	layoutRect.right = right;</span><br><span class="line">	layoutRect.bottom = bottom;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="绘制文本"><a href="#绘制文本" class="headerlink" title="绘制文本"></a>绘制文本</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">Fr2D::Write</span><span class="params">(FrText &amp;frText, Fr2DBrush &amp;fr2dBrush, std::string s)</span> </span>&#123;</span><br><span class="line">	hdl-&gt;<span class="built_in">DrawText</span>(</span><br><span class="line">		<span class="built_in">stringToLPCWSTR</span>(s),</span><br><span class="line">		s.<span class="built_in">length</span>(),</span><br><span class="line">		frText.<span class="built_in">GetFormat</span>(),</span><br><span class="line">		frText.layoutRect,</span><br><span class="line">		fr2dBrush.<span class="built_in">GetBrush</span>()</span><br><span class="line">	);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://salty-frankenstein.github.io/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/" data-id="cuid6XuzScASMFyTRtVQDEXDo" data-title="【Fr2D开发笔记】四、图形、位图和文本渲染" class="article-share-link"><span class="fa fa-share">Teilen</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/DirectX/" rel="tag">DirectX</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" rel="tag">Fr2D开发笔记</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag">图形学</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/history/2019/12/06/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91SICP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E5%BA%8F%EF%BC%89/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Neuer</strong>
+      <div class="article-nav-title">
+        
+          【杂记】SICP学习笔记（序）
+        
+      </div>
+    </a>
+  
+  
+    <a href="/history/2019/08/03/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Älter</strong>
+      <div class="article-nav-title">【Fr2D开发笔记】三、Direct2D初始化</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Kategorien</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/history/categories/OI/">OI</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%B0%8F%E8%AF%BE%E5%A0%82/">小课堂</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">开发笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/C/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/DirectX/" rel="tag">DirectX</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" rel="tag">Fr2D开发笔记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI/" rel="tag">OI</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" rel="tag">OI游记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Tarjan/" rel="tag">Tarjan</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/bfs/" rel="tag">bfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/dfs/" rel="tag">dfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" rel="tag">二分图匹配</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" rel="tag">二分答案</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%88%86%E5%9D%97/" rel="tag">分块</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" rel="tag">前向星</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" rel="tag">前缀和</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" rel="tag">动态规划</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" rel="tag">匈牙利算法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%BA%E9%97%B4DP/" rel="tag">区间DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag">图形学</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E8%AE%BA/" rel="tag">图论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%A0%86/" rel="tag">堆</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" rel="tag">字符串</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AF%B9%E6%8B%8D/" rel="tag">对拍</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" rel="tag">并查集</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" rel="tag">归并排序</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" rel="tag">快速幂</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%90%9C%E7%B4%A2/" rel="tag">搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%99%E7%A8%8B/" rel="tag">教程</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%B0%E8%AE%BA/" rel="tag">数论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" rel="tag">最小生成树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" rel="tag">最短路</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E8%AE%B0/" rel="tag">杂记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E9%A2%98/" rel="tag">杂题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91/" rel="tag">树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E5%BD%A2DP/" rel="tag">树形DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" rel="tag">树状数组</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%8B%9F/" rel="tag">模拟</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%9D%BF/" rel="tag">模板</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" rel="tag">线段树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" rel="tag">网络流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" rel="tag">记忆化搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%80%92%E5%BD%92/" rel="tag">递归</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%A2%98%E5%BA%93/" rel="tag">题库</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" rel="tag">高精度</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/history/tags/C/" style="font-size: 18.18px;">C++</a> <a href="/history/tags/DirectX/" style="font-size: 12.73px;">DirectX</a> <a href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" style="font-size: 12.73px;">Fr2D开发笔记</a> <a href="/history/tags/OI/" style="font-size: 20px;">OI</a> <a href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" style="font-size: 10.91px;">OI游记</a> <a href="/history/tags/Tarjan/" style="font-size: 10px;">Tarjan</a> <a href="/history/tags/bfs/" style="font-size: 10px;">bfs</a> <a href="/history/tags/dfs/" style="font-size: 11.82px;">dfs</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" style="font-size: 10.91px;">二分图匹配</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" style="font-size: 10px;">二分答案</a> <a href="/history/tags/%E5%88%86%E5%9D%97/" style="font-size: 10px;">分块</a> <a href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" style="font-size: 10px;">前向星</a> <a href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" style="font-size: 10.91px;">前缀和</a> <a href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" style="font-size: 16.36px;">动态规划</a> <a href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" style="font-size: 10px;">匈牙利算法</a> <a href="/history/tags/%E5%8C%BA%E9%97%B4DP/" style="font-size: 10.91px;">区间DP</a> <a href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" style="font-size: 12.73px;">图形学</a> <a href="/history/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 14.55px;">图论</a> <a href="/history/tags/%E5%A0%86/" style="font-size: 10px;">堆</a> <a href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" style="font-size: 12.73px;">字符串</a> <a href="/history/tags/%E5%AF%B9%E6%8B%8D/" style="font-size: 10px;">对拍</a> <a href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" style="font-size: 12.73px;">并查集</a> <a href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" style="font-size: 10px;">归并排序</a> <a href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" style="font-size: 10px;">快速幂</a> <a href="/history/tags/%E6%90%9C%E7%B4%A2/" style="font-size: 12.73px;">搜索</a> <a href="/history/tags/%E6%95%99%E7%A8%8B/" style="font-size: 17.27px;">教程</a> <a href="/history/tags/%E6%95%B0%E8%AE%BA/" style="font-size: 11.82px;">数论</a> <a href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" style="font-size: 10px;">最小生成树</a> <a href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" style="font-size: 10px;">最短路</a> <a href="/history/tags/%E6%9D%82%E8%AE%B0/" style="font-size: 13.64px;">杂记</a> <a href="/history/tags/%E6%9D%82%E9%A2%98/" style="font-size: 12.73px;">杂题</a> <a href="/history/tags/%E6%A0%91/" style="font-size: 10px;">树</a> <a href="/history/tags/%E6%A0%91%E5%BD%A2DP/" style="font-size: 10px;">树形DP</a> <a href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" style="font-size: 10px;">树状数组</a> <a href="/history/tags/%E6%A8%A1%E6%8B%9F/" style="font-size: 10.91px;">模拟</a> <a href="/history/tags/%E6%A8%A1%E6%9D%BF/" style="font-size: 19.09px;">模板</a> <a href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" style="font-size: 15.45px;">线段树</a> <a href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" style="font-size: 11.82px;">网络流</a> <a href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" style="font-size: 10px;">记忆化搜索</a> <a href="/history/tags/%E9%80%92%E5%BD%92/" style="font-size: 11.82px;">递归</a> <a href="/history/tags/%E9%A2%98%E5%BA%93/" style="font-size: 10px;">题库</a> <a href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" style="font-size: 10px;">高精度</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archiv</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/12/">December 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/08/">August 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/07/">July 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/11/">November 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/10/">October 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/08/">August 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/07/">July 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/06/">June 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/05/">May 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/04/">April 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/03/">March 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/02/">February 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/01/">January 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2017/12/">December 2017</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">letzter Beitrag</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/history/2019/12/06/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91SICP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E5%BA%8F%EF%BC%89/">【杂记】SICP学习笔记（序）</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/">【Fr2D开发笔记】四、图形、位图和文本渲染</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/03/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/">【Fr2D开发笔记】三、Direct2D初始化</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89/">【Fr2D开发笔记】二、创建Window</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E8%AE%B0/">【杂记】博客搭建记</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2025 Frankenstein<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/history/" class="mobile-nav-link">Home</a>
+  
+    <a href="/history/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/history/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/history/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/history/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

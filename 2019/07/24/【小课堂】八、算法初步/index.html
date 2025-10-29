@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>【小课堂】八、算法初步 | 地灵殿旧址</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="至此，小课堂基础篇的语法部分就告一段落了，我们已经学习了最常用的C&#x2F;C++语言语法；从哲学的角度说，现在我们已经可以使用C&#x2F;C++语言的这些语句实现计算机能做的一切功能了。然而在现实的编程操作过程中却并不这么理想，好像经常会出现有一个需求却不知道如何实现的情况（如果你在之前的课程中打星号的习题上遇到过困难的话）；这就是我们学习算法的目的。在这一节，我们将了解什么是算法，了解一些">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【小课堂】八、算法初步">
+<meta property="og:url" content="https://salty-frankenstein.github.io/history/2019/07/24/%E3%80%90%E5%B0%8F%E8%AF%BE%E5%A0%82%E3%80%91%E5%85%AB%E3%80%81%E7%AE%97%E6%B3%95%E5%88%9D%E6%AD%A5/index.html">
+<meta property="og:site_name" content="地灵殿旧址">
+<meta property="og:description" content="至此，小课堂基础篇的语法部分就告一段落了，我们已经学习了最常用的C&#x2F;C++语言语法；从哲学的角度说，现在我们已经可以使用C&#x2F;C++语言的这些语句实现计算机能做的一切功能了。然而在现实的编程操作过程中却并不这么理想，好像经常会出现有一个需求却不知道如何实现的情况（如果你在之前的课程中打星号的习题上遇到过困难的话）；这就是我们学习算法的目的。在这一节，我们将了解什么是算法，了解一些">
+<meta property="og:locale">
+<meta property="og:image" content="https://www.z4a.net/images/2019/08/02/740a41ac12dba81c1c5bc9bef895102a.png">
+<meta property="og:image" content="https://gss3.bdstatic.com/7Po3dSag_xI4khGkpoWK1HF6hhy/baike/c0%3Dbaike92%2C5%2C5%2C92%2C30/sign=236fa62859b5c9ea76fe0bb1b450dd65/c8177f3e6709c93d673b9ed49d3df8dcd00054c3.jpg">
+<meta property="og:image" content="https://www.z4a.net/images/2019/08/02/82.png">
+<meta property="article:published_time" content="2019-07-24T07:52:25.000Z">
+<meta property="article:modified_time" content="2019-08-05T09:00:02.722Z">
+<meta property="article:author" content="Frankenstein">
+<meta property="article:tag" content="C++">
+<meta property="article:tag" content="教程">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.z4a.net/images/2019/08/02/740a41ac12dba81c1c5bc9bef895102a.png">
+  
+    <link rel="alternate" href="/history/atom.xml" title="地灵殿旧址" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/history/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/history/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/history/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/history/" id="logo">地灵殿旧址</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/history/" id="subtitle">你确定要看？</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/history/">Home</a>
+        
+          <a class="main-nav-link" href="/history/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/history/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Suche"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Suche"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://salty-frankenstein.github.io/history"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-【小课堂】八、算法初步" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/history/2019/07/24/%E3%80%90%E5%B0%8F%E8%AF%BE%E5%A0%82%E3%80%91%E5%85%AB%E3%80%81%E7%AE%97%E6%B3%95%E5%88%9D%E6%AD%A5/" class="article-date">
+  <time class="dt-published" datetime="2019-07-24T07:52:25.000Z" itemprop="datePublished">2019-07-24</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/history/categories/%E5%B0%8F%E8%AF%BE%E5%A0%82/">小课堂</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      【小课堂】八、算法初步
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>至此，小课堂基础篇的语法部分就告一段落了，我们已经学习了最常用的C&#x2F;C++语言语法；从哲学的角度说，现在我们已经可以使用C&#x2F;C++语言的这些语句实现计算机能做的一切功能了。然而在现实的编程操作过程中却并不这么理想，好像经常会出现有一个需求却不知道如何实现的情况（如果你在之前的课程中打星号的习题上遇到过困难的话）；这就是我们学习<strong>算法</strong>的目的。<br>在这一节，我们将了解什么是算法，了解一些常用的基础算法以及实现，并初步学习计算<strong>算法复杂度</strong>的方法。  </p>
+<span id="more"></span>
+<h1 id="什么是算法"><a href="#什么是算法" class="headerlink" title="什么是算法"></a>什么是算法</h1><p>算法就是解决问题的一系列流程。<br>算法的概念始终伴随着我们的数学学习过程（只是时不时地被淡化了），现在回忆小时候学用竖式计算多位数加法的过程：从低位开始，按位相加，超过10了要进位，进位要参与下一位的运算中，直到算到某数到头了，另一个数剩余部分抄下来，算法结束。<br>这个看似简单的算法，却有着大用处——这就是<strong>高精度计算</strong>。<br>请看下例：<br><strong>例8.1</strong><br> <em>输入两个正整数a,b（a,b&lt;$10^{500}$），输出a+b的值</em>   </p>
+<p>我们发现，在C&#x2F;C++语言中数的大小受到限制，而假如我们要用C&#x2F;C++语言进行上百甚至上千位的计算，使用内置的int（long long也不行）就无能为力了。而此时，使用竖式加法的算法就能解决这个问题：  </p>
+<ul>
+<li>使用字符串读取两个大整数  </li>
+<li>使用竖式加法算法进行计算，结果储存在另一个字符串中   </li>
+<li>输出结果字符串</li>
+</ul>
+<p>于是，我们就可以这么写：  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//高精度加法算法</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstring&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">char</span> s1[<span class="number">1000</span>],s2[<span class="number">1000</span>],ans[<span class="number">1000</span>];</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">add</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(s1[<span class="number">0</span>]==<span class="string">&#x27;0&#x27;</span>&amp;&amp;s2[<span class="number">0</span>]==<span class="string">&#x27;0&#x27;</span>)&#123;</span><br><span class="line">        <span class="built_in">strcpy</span>(ans,<span class="string">&quot;0&quot;</span>);</span><br><span class="line">        <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="type">int</span> al=<span class="built_in">strlen</span>(s1),bl=<span class="built_in">strlen</span>(s2);</span><br><span class="line">    <span class="type">int</span> a[<span class="number">1000</span>]=&#123;<span class="number">0</span>&#125;,b[<span class="number">1000</span>]=&#123;<span class="number">0</span>&#125;,c[<span class="number">1000</span>]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line">    <span class="type">int</span> i,j,jw=<span class="number">0</span>,t1,t2=<span class="number">0</span>;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(i=<span class="number">0</span>;i&lt;al;i++)</span><br><span class="line">        a[i]=s1[al<span class="number">-1</span>-i]-<span class="string">&#x27;0&#x27;</span>;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(i=<span class="number">0</span>;i&lt;bl;i++)</span><br><span class="line">        b[i]=s2[bl<span class="number">-1</span>-i]-<span class="string">&#x27;0&#x27;</span>;</span><br><span class="line">    </span><br><span class="line">    t1=<span class="built_in">max</span>(al,bl);</span><br><span class="line">    <span class="keyword">for</span>(i=<span class="number">0</span>;i&lt;t1;i++)&#123;</span><br><span class="line">        c[i]=a[i]+b[i]+jw;</span><br><span class="line">        jw=c[i]/<span class="number">10</span>;</span><br><span class="line">        c[i]%=<span class="number">10</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    c[i]=jw;</span><br><span class="line">    <span class="keyword">while</span>(c[i]==<span class="number">0</span>)i--;</span><br><span class="line">    <span class="keyword">for</span>(;i&gt;=<span class="number">0</span>;i--)&#123;</span><br><span class="line">        ans[t2]=c[i]+<span class="string">&#x27;0&#x27;</span>;</span><br><span class="line">        t2++;</span><br><span class="line">    &#125;</span><br><span class="line">    ans[t2]=<span class="string">&#x27;\0&#x27;</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%s%s&quot;</span>,s1,s2);</span><br><span class="line">    <span class="built_in">add</span>();</span><br><span class="line">    <span class="built_in">puts</span>(ans);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h1 id="复杂度"><a href="#复杂度" class="headerlink" title="复杂度"></a>复杂度</h1><p>在设计出一个好的算法之前，首先要思考如何评判一个好的算法。在使用计算机的过程中，我们知道完成一个相同的任务，如果一个软件占用更小的内存，需要更少的运行时间（意味着更流畅的用户体验），那么它是更优的。这里引入<strong>空间复杂度</strong>和<strong>时间复杂度</strong>的概念。<br>由于复杂度的概念有确切的数学定义，对于给定算法也有严格的复杂度计算、证明方法；这里只是做初步介绍。<br>这里的<strong>空间</strong>就是内存空间的占用，而<strong>时间</strong>则是运算量对运行时间的占用。然而要注意，所谓<strong>复杂度</strong>并非指程序一次运行过程中占用空间或时间的多少，而是<strong>空间</strong>、<strong>时间</strong>的占用随<strong>输入规模</strong>的<strong>变化快慢</strong>。<br>如何计算时间复杂度？<br>我们可以将程序的语句执行次数可以用一个<strong>与输入有关的</strong>代数式表示，取这个代数式的最高次项且忽略此项系数作为时间复杂度。<br>例：  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//A</span></span><br><span class="line"><span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=<span class="number">5</span>;i++)</span><br><span class="line">    cout&lt;&lt;i&lt;&lt;endl;</span><br></pre></td></tr></table></figure>
+<p>程序A中的cout语句执行了$5$次，与输入无关，为一个常数（也可以说最高次项是零次项），我们称这段程序的时间复杂度为$O(1)$，<strong>常数时间复杂度</strong>。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//B</span></span><br><span class="line"><span class="type">int</span> n;</span><br><span class="line">cin&gt;&gt;n;</span><br><span class="line"><span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">    cout&lt;&lt;i&lt;&lt;endl;</span><br></pre></td></tr></table></figure>
+<p>程序B中的cin语句执行了1次，cout语句执行了$n$次，与输入n有关，运算次数是$n+1$（最高次项是n的一次项），我们称这段程序的时间复杂度为$O(n)$，<strong>线性级时间复杂度</strong>。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//C</span></span><br><span class="line"><span class="type">int</span> n;</span><br><span class="line">cin&gt;&gt;n;</span><br><span class="line"><span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=<span class="number">2</span>*n;i++)</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">1</span>;j&lt;=n;j++)</span><br><span class="line">        cout&lt;&lt;i&lt;&lt;<span class="string">&quot; &quot;</span>&lt;&lt;j&lt;&lt;endl;</span><br><span class="line"><span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">    cout&lt;&lt;i&lt;&lt;endl;</span><br></pre></td></tr></table></figure>
+<p>程序C中的cin语句执行了1次，第一个循环cout语句执行了 $ 2*n*n $ 次，第二个循环cout语句执行了 $n$ 次，运算次数是$2n^2+n+1$（最高次项是n的二次项），我们称这段程序的时间复杂度为 $O(n^2)$ ，<strong>平方级时间复杂度</strong>。</p>
+<p>如此定义时间复杂度的原因是：许多算法往往在输入较小的情况下都差不多（都是瞬间解决），而随着输入增大，运算需要的时间也会增加，但此时不同复杂度的算法增长快慢也不同。一个好的算法在数据量很大的情况下依然有好的表现。<br><img src="https://www.z4a.net/images/2019/08/02/740a41ac12dba81c1c5bc9bef895102a.png" alt="740a41ac12dba81c1c5bc9bef895102a.png"><br>图8.1，摘自《数据结构与算法分析：C语言描述》<br>下面将以排序算法为例体验不同算法复杂度的不同，并介绍算法复杂度计算方法。</p>
+<h1 id="排序算法"><a href="#排序算法" class="headerlink" title="排序算法"></a>排序算法</h1><p>在之前学习分支、循环、数组的时候，都做过关于排序的题；而在高一信息课上也曾学过<strong>冒泡排序</strong>算法。原因一是因为它是个很好的例子；二是排序确实是个重要的算法——试想如果一本词典不按字典序，而是随机编写，那么我们每次查询都要从头翻起。排序是快速查找的基础。  </p>
+<h2 id="引入"><a href="#引入" class="headerlink" title="引入"></a>引入</h2><p>那么如何得到一个有序的序列（排序）呢？比如，给定一个长度为n的数组，要求从小到大排序。我们先想简单一些：我们先找最小的，放第一个；然后找第二小的，放第二个……这样找n次，就得到了一个从小到大的序列：   </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    <span class="type">int</span> a[<span class="number">1000</span>],b[<span class="number">1000</span>];</span><br><span class="line">    <span class="type">bool</span> visited[<span class="number">1000</span>]=&#123;<span class="number">0</span>&#125;;     <span class="comment">//标记是否取过</span></span><br><span class="line">    <span class="type">int</span> m,position;             <span class="comment">//记录最小值</span></span><br><span class="line">    <span class="type">int</span> infinity=<span class="number">2147483647</span>;    <span class="comment">//这是最大的可能值（int类型的上限）</span></span><br><span class="line">    </span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;n);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;a[i]); </span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)&#123;      <span class="comment">//找n遍</span></span><br><span class="line">        m=infinity;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">1</span>;j&lt;=n;j++)   <span class="comment">//从头找到尾</span></span><br><span class="line">            <span class="keyword">if</span>(a[j]&lt;m &amp;&amp; !visited[j])&#123;<span class="comment">//a[j]如果比当下的最小值还小，且没取过</span></span><br><span class="line">                m=a[j];         <span class="comment">//新的最小值</span></span><br><span class="line">                position=j;     <span class="comment">//记录位置</span></span><br><span class="line">            &#125;</span><br><span class="line">        b[i]=m;                 <span class="comment">//放入第i个最小值 </span></span><br><span class="line">        visited[position]=<span class="number">1</span>;    <span class="comment">//标记 </span></span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>,b[i]); </span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<p>花了些工夫，也实现了这个功能，看上去就很复杂——看来想起来简单的算法未必是最好的。了解了复杂度的概念后，我们可以从时间复杂度和空间复杂度两个角度评判这个算法，再想办法加以改进。  </p>
+<ul>
+<li>时间复杂度：<br>不计输入输出，排序部分循环执行$n*n$次，时间复杂度为$O(n^2)$  </li>
+<li>空间复杂度：<br>不计原始数组，排序部分共使用了一个长度为n的整型数组b，和长度为n的布尔型数组visited，空间复杂度为$O(n)$</li>
+</ul>
+<h2 id="选择排序"><a href="#选择排序" class="headerlink" title="选择排序"></a>选择排序</h2><p>如果我们从空间方面考虑优化，就会发现找到最小值之后不一定要放在另一个数组b中，而可以直接在原数组a中改变顺序：找到最小值后与原a[1]交换，找到第二小值后与原a[2]交换……最终有序序列存放在a中，上面的b数组和visited数组就节省掉了。<br>于是我们得到了以下经过优化的代码：  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    <span class="type">int</span> a[<span class="number">1000</span>];</span><br><span class="line">    <span class="type">int</span> m,position,t;             <span class="comment">//记录最小值</span></span><br><span class="line">    <span class="type">int</span> infinity=<span class="number">2147483647</span>;    <span class="comment">//这是最大的可能值（int类型的上限）</span></span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;n);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;a[i]); </span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)&#123;      <span class="comment">//找n遍</span></span><br><span class="line">        m=infinity;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> j=i;j&lt;=n;j++)   <span class="comment">//在剩余的元素中找 </span></span><br><span class="line">            <span class="keyword">if</span>(m&gt;a[j])&#123;</span><br><span class="line">                m=a[j];</span><br><span class="line">                position=j;</span><br><span class="line">            &#125;</span><br><span class="line">        t=a[i];                 <span class="comment">//放入a[i]的位置（交换） </span></span><br><span class="line">        a[i]=a[position];</span><br><span class="line">        a[position]=t;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>,a[i]); </span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>时间复杂度：<br>不计输入输出，排序部分循环执行 $\frac{1}{2}*n*n$ 次，时间复杂度仍为$O(n^2)$（常数比之前的稍小，但仍是同一级别）  </li>
+<li>空间复杂度：<br>不计原始数组，排序部分只使用了几个临时变量，空间复杂度为常数$O(1)$</li>
+</ul>
+<p>经过上述优化的这种排序算法学名为<strong>选择排序</strong>。正如上面分析的，选择排序的时间复杂度为$O(n^2)$，空间复杂度为$O(1)$。  </p>
+<h2 id="更进一步的优化"><a href="#更进一步的优化" class="headerlink" title="*更进一步的优化"></a>*更进一步的优化</h2><p>上述选择排序的时间复杂度$O(n^2)$仍然可以进一步优化：内层循环$O(n)$的寻找最小值操作可以借助一种叫<strong>堆</strong>的<strong>数据结构</strong>将复杂度降低至$O(logn)$，从而使整体复杂度降为$O(nlogn)$。这种排序算法名为<strong>堆排序</strong>，然而由于涉及数据结构的知识，这里不详细介绍，如感兴趣可自行搜索。  </p>
+<p>这里介绍一种时间复杂度同样是$O(nlogn)$的算法，<strong>归并排序</strong>。</p>
+<h2 id="归并排序"><a href="#归并排序" class="headerlink" title="*归并排序"></a>*归并排序</h2><p>我们先引入一种将两个有序序列合并成一个有序序列的算法：<strong>二路归并</strong>。  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> a[<span class="number">10</span>]=&#123;<span class="number">1</span>,<span class="number">2</span>,<span class="number">5</span>,<span class="number">6</span>,<span class="number">7</span>,<span class="number">8</span>&#125;;        <span class="comment">//有序数组a，共6个元素 </span></span><br><span class="line">    <span class="type">int</span> b[<span class="number">10</span>]=&#123;<span class="number">2</span>,<span class="number">3</span>,<span class="number">6</span>,<span class="number">7</span>,<span class="number">9</span>,<span class="number">12</span>,<span class="number">13</span>&#125;;    <span class="comment">//有序数组b ，共7个元素 </span></span><br><span class="line">    <span class="type">int</span> t[<span class="number">20</span>];                      <span class="comment">//合并的新数组 </span></span><br><span class="line">    <span class="type">int</span> pa=<span class="number">0</span>,pb=<span class="number">0</span>,k=<span class="number">0</span>;              <span class="comment">//a,b,t数组的当前位置，初始为0 </span></span><br><span class="line">    <span class="keyword">while</span>(pa&lt;<span class="number">6</span> &amp;&amp; pb&lt;<span class="number">7</span>)             <span class="comment">//a,b数组都没到末尾，则循环 </span></span><br><span class="line">        <span class="keyword">if</span>(a[pa]&lt;b[pb])&#123;            <span class="comment">//如果当前是a的元素小</span></span><br><span class="line">            t[k]=a[pa];             <span class="comment">//则t中放入a的当前元素 </span></span><br><span class="line">            pa++;                   <span class="comment">//指向a的下一个元素 </span></span><br><span class="line">            k++;                    <span class="comment">//指向t的下一个空位 </span></span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span>&#123;                       <span class="comment">//否则是b的元素小 </span></span><br><span class="line">            t[k]=b[pb];</span><br><span class="line">            pb++;</span><br><span class="line">            k++;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">    <span class="keyword">while</span>(pa&lt;<span class="number">6</span>)&#123;                    <span class="comment">//如果a数组还没到末尾 </span></span><br><span class="line">        t[k]=a[pa];                 <span class="comment">//将a的元素接在t数组末尾 </span></span><br><span class="line">        pa++;</span><br><span class="line">        k++;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">while</span>(pb&lt;<span class="number">7</span>)&#123;                    <span class="comment">//否则将b数组接在t的末尾 </span></span><br><span class="line">        t[k]=b[pb];                 <span class="comment">//注意这两个循环不会都执行 </span></span><br><span class="line">        pb++;</span><br><span class="line">        k++;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt;<span class="number">13</span>;i++)           <span class="comment">//输出结果：1 2 2 3 5 6 6 7 7 8 9 12 13 </span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>,t[i]);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>这个算法总共只将a,b两个数组从头扫描至末尾，如果两个序列长度分别为$m,n$，则二路归并的时间复杂度为$O(m+n)$  </p>
+<p>归并排序就是借助二路归并和递归思想实现的排序算法：<br>先将排序序列平分成左右两个部分：</p>
+<ul>
+<li>如果排序的序列的两个部分都是有序序列，那么我们可以用二路归并排成有序，排序完成。  </li>
+<li>如果排序的序列左右两个部分不是有序序列，那么就继续平分成两个部分进行归并排序（递归）  </li>
+<li>如果分割到只剩一个元素了，那左右两部分就一定是有序的，直接归并（递归的基本条件）</li>
+</ul>
+<p><img src="https://gss3.bdstatic.com/7Po3dSag_xI4khGkpoWK1HF6hhy/baike/c0%3Dbaike92%2C5%2C5%2C92%2C30/sign=236fa62859b5c9ea76fe0bb1b450dd65/c8177f3e6709c93d673b9ed49d3df8dcd00054c3.jpg"><br>于是，归并排序就可以这样实现：  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">int</span> a[<span class="number">1000</span>],t[<span class="number">1000</span>];</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">mergesort</span><span class="params">(<span class="type">int</span> l,<span class="type">int</span> r)</span></span>&#123;    <span class="comment">//两个参数分别为排序的左右边界</span></span><br><span class="line">    <span class="keyword">if</span>(l==r)<span class="keyword">return</span>;             <span class="comment">//区间只有一个元素 </span></span><br><span class="line">    <span class="type">int</span> mid=(l+r)/<span class="number">2</span>;            <span class="comment">//中间位置下标 </span></span><br><span class="line">    <span class="built_in">mergesort</span>(l,mid);           <span class="comment">//递归排序左半边 </span></span><br><span class="line">    <span class="built_in">mergesort</span>(mid<span class="number">+1</span>,r);         <span class="comment">//递归排序右半边 </span></span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> i=l,j=mid<span class="number">+1</span>,k=l;        <span class="comment">//递归结束，此时左右两序列已经有序 </span></span><br><span class="line">                                <span class="comment">//下面将两部分进行二路归并 </span></span><br><span class="line">    <span class="keyword">while</span>(i&lt;=mid&amp;&amp;j&lt;=r)</span><br><span class="line">        <span class="keyword">if</span>(a[i]&lt;a[j])&#123;</span><br><span class="line">            t[k]=a[i];i++;k++;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span>&#123;</span><br><span class="line">            t[k]=a[j];j++;k++;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span>(i&lt;=mid)&#123;</span><br><span class="line">        t[k]=a[i];k++;i++;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">while</span>(j&lt;=r)&#123;</span><br><span class="line">        t[k]=a[j];k++;j++;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span>(i=l;i&lt;=r;i++)</span><br><span class="line">        a[i]=t[i];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;n);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;a[i]); </span><br><span class="line">    </span><br><span class="line">    <span class="built_in">mergesort</span>(<span class="number">1</span>,n);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>,a[i]); </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>对于一个长度为$n$的数组，每次二分区间直到单元素，一共是$logn$次（在信息学中，$log$默认的底数为2）；而上面分析二路归并的复杂度为$O(n)$级，因此，归并排序的时间复杂度为$O(nlogn)$，是一种高效的排序算法。<br>从归并排序一例中，我们也认识到递归的真正威力。  </p>
+<h1 id="搜索算法初步"><a href="#搜索算法初步" class="headerlink" title="*搜索算法初步"></a>*搜索算法初步</h1><p>计算机的最大优势就是快速的运算能力，我们可以利用这点进行人工无法实现的大量重复劳动。然而要达到这一要求也需要算法的支持，这就是<strong>搜索算法</strong>。  </p>
+<h2 id="深度优先搜索"><a href="#深度优先搜索" class="headerlink" title="深度优先搜索"></a>深度优先搜索</h2><p><strong>例8.2</strong><br><em>有A~E五人，和1~5五本书，每个人对每本书各有喜好（如下表所示），找出所有让每个人满意的发书方案</em><br><img src="https://www.z4a.net/images/2019/08/02/82.png" alt="82.png"><br>这题的思路很简单，把所有发书情况（$P^5_5$）全部枚举，判断是否符合要求，输出符合要求的方法。然而，怎么让计算机枚举这些情况呢？<br>我们首先使用一个二维数组like表示上面的表格，like[i][j]就表示第i个人是否喜欢第j本书（下标从1开始）：  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">bool</span> like[<span class="number">10</span>][<span class="number">10</span>]=&#123; &#123;<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>&#125;,</span><br><span class="line">                    &#123;<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">0</span>&#125;,</span><br><span class="line">                    &#123;<span class="number">0</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">1</span>&#125;,</span><br><span class="line">                    &#123;<span class="number">0</span>,<span class="number">0</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">0</span>,<span class="number">0</span>&#125;,</span><br><span class="line">                    &#123;<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">1</span>,<span class="number">0</span>&#125;,</span><br><span class="line">                    &#123;<span class="number">0</span>,<span class="number">1</span>,<span class="number">1</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">1</span>&#125;&#125;;</span><br></pre></td></tr></table></figure>
+<p>然后就是枚举了。这里引入<strong>深度优先搜索</strong>（<strong>dfs</strong>）算法解决这一问题。<br>我们先定义数组a，a[i]表示第i个人发到的书的编号，如a[2]&#x3D;5表示第二个人发到第五本书。然后我们就可以试着按照要求填写这一数组，当a[1]到a[5]全部填满时就是满足条件的一组解了。  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> a[<span class="number">10</span>];<span class="comment">//记录结果</span></span><br><span class="line"><span class="type">bool</span> b[<span class="number">10</span>];<span class="comment">//记录书的发放情况</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">book</span><span class="params">(<span class="type">int</span> i)</span></span>&#123;<span class="comment">//参数表示当前发到第i个人</span></span><br><span class="line">    <span class="type">int</span> j;</span><br><span class="line">    <span class="keyword">for</span>(j=<span class="number">1</span>;j&lt;=<span class="number">5</span>;j++)<span class="comment">//枚举五本书</span></span><br><span class="line">        <span class="keyword">if</span>(!b[j]&amp;&amp;like[i][j])&#123;<span class="comment">//如果第j本书没有发放，并且第i人喜欢第j本书</span></span><br><span class="line">            a[i]=j;<span class="comment">//发书：将第i个人的书标记为第j本</span></span><br><span class="line">            b[j]=<span class="number">1</span>;<span class="comment">//标记第j本书已经发出</span></span><br><span class="line">            <span class="keyword">if</span>(i==<span class="number">5</span>)<span class="built_in">write</span>();<span class="comment">//如果到了第五个人，说明五本书都已经成功发放，就输出</span></span><br><span class="line">            <span class="keyword">else</span> <span class="built_in">book</span>(i<span class="number">+1</span>);<span class="comment">//发下一个人的书</span></span><br><span class="line">            b[j]=<span class="number">0</span>;<span class="comment">//此时在i发第j本情况下，第i+1个人的情况已枚举完毕，于是解除第j本的标记，准备开始发第j+1本</span></span><br><span class="line">        &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>现在请用纸笔模拟一遍上述代码的运行过程和输出。  </p>
+<p>我们可以发现，深度优先搜索的过程就是利用了搜索时每一个阶段的相似性进行递归求解；而求解过程符合思考时的逻辑，先 <em>深度优先</em> 地寻找到一组解，找完一组解后当前递归的结束，回退以寻找下一组解，这样可以很好的检验每一组解，保证解的正确性；最后的运行次数也就是本题的枚举次数：$5!$次，保证不重不漏。</p>
+<p>由此我们可以得到深度优先搜索的一般形式：  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">dfs</span><span class="params">(<span class="type">int</span> i)</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> j;</span><br><span class="line">    <span class="keyword">for</span>(j=<span class="number">1</span>;j&lt;=maxj;j++)</span><br><span class="line">        <span class="keyword">if</span>(新节点符合条件)&#123;</span><br><span class="line">            记录新节点;</span><br><span class="line">            <span class="keyword">if</span>(到目标节点)输出;</span><br><span class="line">            <span class="keyword">else</span> <span class="built_in">dfs</span>(i<span class="number">+1</span>);</span><br><span class="line">            删除节点;</span><br><span class="line">        &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>其中记录节点与删除节点的语句应为逆运算关系，保证回到原先状态，进行下一次搜索。<br>需要注意的是，深度优先搜索算法的时间复杂度是指数级的，取决于你需要枚举的种类数，可以发现上例中五个人五本书$n&#x3D;5$如果换成$n&#x3D;100$，枚举种数将是天文数字，也就不能使用搜索算法求解了。</p>
+<p>搜索算法补充阅读（友情链接）：<a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_40892508/article/details/91420286">比较深奥</a></p>
+<h1 id="作业"><a href="#作业" class="headerlink" title="作业"></a>作业</h1><h3 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h3><p>1、什么是算法？为什么要学习算法？算法和代码的关系是什么？<br>2、什么是算法复杂度？如何计算时间&#x2F;空间复杂度？复杂度这一概念有什么作用？<br>3、既然排序算法的功能都完全一致，为什么还要发明那么多种不同的排序算法？  </p>
+<h3 id="习题"><a href="#习题" class="headerlink" title="习题"></a>习题</h3><p>1、 输入两个正整数a,b（a,b&lt;$10^{500}$），输出a-b的值，并分析你的算法的复杂度<br>*2、  输入两个正整数a,b（a,b&lt;$10^{500}$），输出a*b的值，并分析你的算法的复杂度<br>**3、快速排序是也是一种高效的排序算法。与归并排序类似，快速排序算法也是使用了分治和递归的思想，其中一种描述如下：  </p>
+<ul>
+<li>取序列的正中间元素作为标准，将序列分成两部分，将比标准小的元素放在标准左边，大的元素放在右边  </li>
+<li>对左右两部分也分别进行快速排序（递归）</li>
+<li>直到分割成单元素（递归的基本条件）</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/av10076626?from=search&seid=2450896441342489123">也可以看看这个视频帮助理解</a><br>请按照描述（可仿照归并排序）实现快速排序算法，并分析其复杂度<br>**4、八皇后问题为：国际象棋棋盘上放置8个互相不能攻击到的皇后的摆法有多少种？（国际象棋棋盘为8*8，皇后可以攻击到同行、列与两条对角线的棋子），使用<strong>深度优先搜索</strong>算法求解八皇后问题   </p>
+<p>提示：可以使用以下方法传递数组为函数的参数，<strong>不同于普通参数的传值，数组作为参数传递的是数组自身。这意味着函数中对传入的数组进行操作将改变这个数组</strong>  </p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">ArrayProcedure</span><span class="params">(<span class="type">int</span> a[])</span></span>&#123;</span><br><span class="line">    a[<span class="number">0</span>]=<span class="number">10</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> t[<span class="number">10</span>];</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt;<span class="number">10</span>;i++)</span><br><span class="line">        t[i]=i;</span><br><span class="line">    </span><br><span class="line">    <span class="built_in">ArrayProcedure</span>(t);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt;<span class="number">10</span>;i++)</span><br><span class="line">        cout&lt;&lt;t[i]&lt;&lt;endl;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>输出：<br>10<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9  </p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://salty-frankenstein.github.io/history/2019/07/24/%E3%80%90%E5%B0%8F%E8%AF%BE%E5%A0%82%E3%80%91%E5%85%AB%E3%80%81%E7%AE%97%E6%B3%95%E5%88%9D%E6%AD%A5/" data-id="cuidxnnYF-rvJRmYW6dugY50s" data-title="【小课堂】八、算法初步" class="article-share-link"><span class="fa fa-share">Teilen</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/C/" rel="tag">C++</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E6%95%99%E7%A8%8B/" rel="tag">教程</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/history/2019/08/01/%E8%BF%99%E6%98%AF%E5%A5%BD%E7%9A%84/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Neuer</strong>
+      <div class="article-nav-title">
+        
+          这是好的
+        
+      </div>
+    </a>
+  
+  
+    <a href="/history/2019/07/23/%E3%80%90%E5%B0%8F%E8%AF%BE%E5%A0%82%E3%80%91%E4%B8%83%E3%80%81%E6%96%87%E4%BB%B6/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Älter</strong>
+      <div class="article-nav-title">【小课堂】七、文件</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Kategorien</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/history/categories/OI/">OI</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%B0%8F%E8%AF%BE%E5%A0%82/">小课堂</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">开发笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/C/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/DirectX/" rel="tag">DirectX</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" rel="tag">Fr2D开发笔记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI/" rel="tag">OI</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" rel="tag">OI游记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Tarjan/" rel="tag">Tarjan</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/bfs/" rel="tag">bfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/dfs/" rel="tag">dfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" rel="tag">二分图匹配</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" rel="tag">二分答案</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%88%86%E5%9D%97/" rel="tag">分块</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" rel="tag">前向星</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" rel="tag">前缀和</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" rel="tag">动态规划</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" rel="tag">匈牙利算法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%BA%E9%97%B4DP/" rel="tag">区间DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag">图形学</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E8%AE%BA/" rel="tag">图论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%A0%86/" rel="tag">堆</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" rel="tag">字符串</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AF%B9%E6%8B%8D/" rel="tag">对拍</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" rel="tag">并查集</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" rel="tag">归并排序</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" rel="tag">快速幂</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%90%9C%E7%B4%A2/" rel="tag">搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%99%E7%A8%8B/" rel="tag">教程</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%B0%E8%AE%BA/" rel="tag">数论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" rel="tag">最小生成树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" rel="tag">最短路</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E8%AE%B0/" rel="tag">杂记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E9%A2%98/" rel="tag">杂题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91/" rel="tag">树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E5%BD%A2DP/" rel="tag">树形DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" rel="tag">树状数组</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%8B%9F/" rel="tag">模拟</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%9D%BF/" rel="tag">模板</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" rel="tag">线段树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" rel="tag">网络流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" rel="tag">记忆化搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%80%92%E5%BD%92/" rel="tag">递归</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%A2%98%E5%BA%93/" rel="tag">题库</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" rel="tag">高精度</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/history/tags/C/" style="font-size: 18.18px;">C++</a> <a href="/history/tags/DirectX/" style="font-size: 12.73px;">DirectX</a> <a href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" style="font-size: 12.73px;">Fr2D开发笔记</a> <a href="/history/tags/OI/" style="font-size: 20px;">OI</a> <a href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" style="font-size: 10.91px;">OI游记</a> <a href="/history/tags/Tarjan/" style="font-size: 10px;">Tarjan</a> <a href="/history/tags/bfs/" style="font-size: 10px;">bfs</a> <a href="/history/tags/dfs/" style="font-size: 11.82px;">dfs</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" style="font-size: 10.91px;">二分图匹配</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" style="font-size: 10px;">二分答案</a> <a href="/history/tags/%E5%88%86%E5%9D%97/" style="font-size: 10px;">分块</a> <a href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" style="font-size: 10px;">前向星</a> <a href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" style="font-size: 10.91px;">前缀和</a> <a href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" style="font-size: 16.36px;">动态规划</a> <a href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" style="font-size: 10px;">匈牙利算法</a> <a href="/history/tags/%E5%8C%BA%E9%97%B4DP/" style="font-size: 10.91px;">区间DP</a> <a href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" style="font-size: 12.73px;">图形学</a> <a href="/history/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 14.55px;">图论</a> <a href="/history/tags/%E5%A0%86/" style="font-size: 10px;">堆</a> <a href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" style="font-size: 12.73px;">字符串</a> <a href="/history/tags/%E5%AF%B9%E6%8B%8D/" style="font-size: 10px;">对拍</a> <a href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" style="font-size: 12.73px;">并查集</a> <a href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" style="font-size: 10px;">归并排序</a> <a href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" style="font-size: 10px;">快速幂</a> <a href="/history/tags/%E6%90%9C%E7%B4%A2/" style="font-size: 12.73px;">搜索</a> <a href="/history/tags/%E6%95%99%E7%A8%8B/" style="font-size: 17.27px;">教程</a> <a href="/history/tags/%E6%95%B0%E8%AE%BA/" style="font-size: 11.82px;">数论</a> <a href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" style="font-size: 10px;">最小生成树</a> <a href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" style="font-size: 10px;">最短路</a> <a href="/history/tags/%E6%9D%82%E8%AE%B0/" style="font-size: 13.64px;">杂记</a> <a href="/history/tags/%E6%9D%82%E9%A2%98/" style="font-size: 12.73px;">杂题</a> <a href="/history/tags/%E6%A0%91/" style="font-size: 10px;">树</a> <a href="/history/tags/%E6%A0%91%E5%BD%A2DP/" style="font-size: 10px;">树形DP</a> <a href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" style="font-size: 10px;">树状数组</a> <a href="/history/tags/%E6%A8%A1%E6%8B%9F/" style="font-size: 10.91px;">模拟</a> <a href="/history/tags/%E6%A8%A1%E6%9D%BF/" style="font-size: 19.09px;">模板</a> <a href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" style="font-size: 15.45px;">线段树</a> <a href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" style="font-size: 11.82px;">网络流</a> <a href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" style="font-size: 10px;">记忆化搜索</a> <a href="/history/tags/%E9%80%92%E5%BD%92/" style="font-size: 11.82px;">递归</a> <a href="/history/tags/%E9%A2%98%E5%BA%93/" style="font-size: 10px;">题库</a> <a href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" style="font-size: 10px;">高精度</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archiv</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/12/">December 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/08/">August 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/07/">July 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/11/">November 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/10/">October 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/08/">August 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/07/">July 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/06/">June 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/05/">May 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/04/">April 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/03/">March 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/02/">February 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/01/">January 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2017/12/">December 2017</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">letzter Beitrag</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/history/2019/12/06/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91SICP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E5%BA%8F%EF%BC%89/">【杂记】SICP学习笔记（序）</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/">【Fr2D开发笔记】四、图形、位图和文本渲染</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/03/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/">【Fr2D开发笔记】三、Direct2D初始化</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89/">【Fr2D开发笔记】二、创建Window</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E8%AE%B0/">【杂记】博客搭建记</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2025 Frankenstein<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/history/" class="mobile-nav-link">Home</a>
+  
+    <a href="/history/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/history/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/history/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/history/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

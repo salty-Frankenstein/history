@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>【动态规划】树形DP | 地灵殿旧址</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="树形DP是一种特殊的DP，利用树形结构的无环、分层、有很好的递归性质的特点，进行状态转移。常用dfs整棵树+记忆化的方式实现。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【动态规划】树形DP">
+<meta property="og:url" content="https://salty-frankenstein.github.io/history/2018/11/06/%E3%80%90%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E3%80%91%E6%A0%91%E5%BD%A2DP/index.html">
+<meta property="og:site_name" content="地灵殿旧址">
+<meta property="og:description" content="树形DP是一种特殊的DP，利用树形结构的无环、分层、有很好的递归性质的特点，进行状态转移。常用dfs整棵树+记忆化的方式实现。">
+<meta property="og:locale">
+<meta property="article:published_time" content="2018-11-06T05:37:15.000Z">
+<meta property="article:modified_time" content="2019-08-02T05:07:32.297Z">
+<meta property="article:author" content="Frankenstein">
+<meta property="article:tag" content="OI">
+<meta property="article:tag" content="动态规划">
+<meta property="article:tag" content="树形DP">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/history/atom.xml" title="地灵殿旧址" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/history/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/history/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/history/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/history/" id="logo">地灵殿旧址</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/history/" id="subtitle">你确定要看？</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/history/">Home</a>
+        
+          <a class="main-nav-link" href="/history/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/history/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Suche"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Suche"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://salty-frankenstein.github.io/history"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-【动态规划】树形DP" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/history/2018/11/06/%E3%80%90%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E3%80%91%E6%A0%91%E5%BD%A2DP/" class="article-date">
+  <time class="dt-published" datetime="2018-11-06T05:37:15.000Z" itemprop="datePublished">2018-11-06</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/history/categories/OI/">OI</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      【动态规划】树形DP
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>树形DP是一种特殊的DP，利用树形结构的无环、分层、有很好的递归性质的特点，进行状态转移。常用dfs整棵树+记忆化的方式实现。</p>
+<span id="more"></span>
+
+<hr>
+<p>以下是几道难度递进的例题：</p>
+<h1 id="P2015二叉苹果树"><a href="#P2015二叉苹果树" class="headerlink" title="P2015二叉苹果树"></a>P2015二叉苹果树</h1><p>由于限制了二叉，约束条件就很简明了：  </p>
+<p>f[i][j]&#x3D;max{f[左][k]+f[右][j-k-1]+a[i]}(0&lt;&#x3D;k&lt;&#x3D;j-1)</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstring&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">int</span> n,q;</span><br><span class="line"><span class="type">int</span> e[<span class="number">105</span>][<span class="number">105</span>];</span><br><span class="line"><span class="type">int</span> l[<span class="number">105</span>]=&#123;<span class="number">0</span>&#125;,r[<span class="number">105</span>]=&#123;<span class="number">0</span>&#125;,w[<span class="number">105</span>];</span><br><span class="line"><span class="type">int</span> f[<span class="number">105</span>][<span class="number">105</span>]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">build</span><span class="params">(<span class="type">int</span> v)</span></span>&#123;</span><br><span class="line">    <span class="type">int</span> i;</span><br><span class="line">    <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="keyword">if</span>(e[v][i]&gt;=<span class="number">0</span>)&#123;</span><br><span class="line">            l[v]=i;</span><br><span class="line">            w[i]=e[v][i];</span><br><span class="line">            e[v][i]=<span class="number">-1</span>;</span><br><span class="line">            e[i][v]=<span class="number">-1</span>;</span><br><span class="line">            <span class="built_in">build</span>(i);</span><br><span class="line">            <span class="keyword">break</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    <span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="keyword">if</span>(e[v][i]&gt;=<span class="number">0</span>)&#123;</span><br><span class="line">            r[v]=i;</span><br><span class="line">            w[i]=e[v][i];</span><br><span class="line">            e[v][i]=<span class="number">-1</span>;</span><br><span class="line">            e[i][v]=<span class="number">-1</span>;</span><br><span class="line">            <span class="built_in">build</span>(i);</span><br><span class="line">            <span class="keyword">break</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">dp</span><span class="params">(<span class="type">int</span> i,<span class="type">int</span> j)</span></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(j==<span class="number">0</span>)<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">if</span>(l[i]==<span class="number">0</span>&amp;&amp;r[i]==<span class="number">0</span>)<span class="keyword">return</span> w[i];</span><br><span class="line">    <span class="keyword">if</span>(f[i][j]!=<span class="number">0</span>)<span class="keyword">return</span> f[i][j];</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> k=<span class="number">0</span>;k&lt;=j<span class="number">-1</span>;k++)</span><br><span class="line">        f[i][j]=<span class="built_in">max</span>(f[i][j],<span class="built_in">dp</span>(l[i],k)+<span class="built_in">dp</span>(r[i],j-k<span class="number">-1</span>)+w[i]);</span><br><span class="line">    <span class="keyword">return</span> f[i][j];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    </span><br><span class="line">    cin&gt;&gt;n&gt;&gt;q;</span><br><span class="line">    <span class="type">int</span> a,b,c;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">1</span>;j&lt;=n;j++)</span><br><span class="line">            e[i][j]=<span class="number">-1</span>;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n<span class="number">-1</span>;i++)&#123;</span><br><span class="line">        cin&gt;&gt;a&gt;&gt;b&gt;&gt;c;</span><br><span class="line">        e[a][b]=c;</span><br><span class="line">        e[b][a]=c;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="built_in">build</span>(<span class="number">1</span>);</span><br><span class="line">    </span><br><span class="line">    cout&lt;&lt;<span class="built_in">dp</span>(<span class="number">1</span>,q<span class="number">+1</span>);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<h1 id="P2014选课"><a href="#P2014选课" class="headerlink" title="P2014选课"></a>P2014选课</h1><p>与上一题不同的是节点的子节点数没有限制了，增加了一个循环，于是也增加了一个维度。转移方程类似背包，不同点就是如果选子节点，父节点一定要选。</p>
+<p>设$f_{i,j,k}$为编号为$i$的节点直到第$j$个子节点（第0个为节点$i$本身），取$k$个的最大值<br>$f_{i,j,k}&#x3D;max(f_{i,j-1,k},f_{i,j-1,k-t}+f_{ison,s[ison],t}),0&lt;&#x3D;t&lt;&#x3D;k-1$</p>
+<p>其中$s[i]$为节点$i$的子节点数</p>
+<p>$f_{i,j,0}&#x3D;0$（不选）$f_{i,0,k}&#x3D;w[i]$（节点本身）</p>
+<p>其中必须选根节点的限制体现在最后一维的循环中的-1上</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstring&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">const</span> <span class="type">int</span> MAXN=<span class="number">305</span>;</span><br><span class="line"><span class="type">int</span> n,m;</span><br><span class="line"><span class="type">int</span> w[MAXN]=&#123;<span class="number">0</span>&#125;,s[MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; g[MAXN];</span><br><span class="line"><span class="type">int</span> f[MAXN][MAXN][MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">dp</span><span class="params">(<span class="type">int</span> a,<span class="type">int</span> b,<span class="type">int</span> c)</span></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(f[a][b][c]!=<span class="number">-1</span>)<span class="keyword">return</span> f[a][b][c];</span><br><span class="line">    <span class="keyword">if</span>(c==<span class="number">0</span>)&#123;f[a][b][c]=<span class="number">0</span>;<span class="keyword">return</span> <span class="number">0</span>;&#125;</span><br><span class="line">    <span class="keyword">if</span>(b==<span class="number">0</span>)&#123;</span><br><span class="line">        f[a][b][c]=w[a];</span><br><span class="line">        <span class="keyword">return</span> f[a][b][c];</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    f[a][b][c]=<span class="built_in">dp</span>(a,<span class="number">0</span>,c);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">0</span>;j&lt;=c<span class="number">-1</span>;j++)</span><br><span class="line">        f[a][b][c]=<span class="built_in">max</span>(f[a][b][c],</span><br><span class="line">        <span class="built_in">dp</span>(a,b<span class="number">-1</span>,c-j)+<span class="built_in">dp</span>(g[a][b<span class="number">-1</span>],s[g[a][b<span class="number">-1</span>]],j));</span><br><span class="line">    <span class="keyword">return</span> f[a][b][c];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="built_in">memset</span>(f,<span class="number">-1</span>,<span class="built_in">sizeof</span>(f));</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);</span><br><span class="line">    <span class="type">int</span> a,b;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)&#123;</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d%d&quot;</span>,&amp;a,&amp;b);</span><br><span class="line">        g[a].<span class="built_in">push_back</span>(i);</span><br><span class="line">        s[a]++;</span><br><span class="line">        w[i]=b;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%d\n&quot;</span>,<span class="built_in">dp</span>(<span class="number">0</span>,s[<span class="number">0</span>],m<span class="number">+1</span>));</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h1 id="P2515软件安装"><a href="#P2515软件安装" class="headerlink" title="P2515软件安装"></a>P2515软件安装</h1><p>一开始以为这题和上一题一样，是直接多叉树背包，只是把限制条件节点数改成了花费。然而后来发现图可能有环，这使此题又上了一个难度。<br>先使用tarjan缩点，一个连通分量中只能全选。这样将图化成一个无环的森林，再将每棵树的根连到超级根节点0，最后在新图树上背包得到答案。</p>
+<p>其中必须选根节点的限制体现在最后一维的循环中的-w[i]上</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstring&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stack&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="type">const</span> <span class="type">int</span> MAXN=<span class="number">105</span>,MAXM=<span class="number">505</span>;</span><br><span class="line"><span class="type">int</span> n,m;</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; g[MAXN],g2[MAXN];</span><br><span class="line"><span class="type">int</span> v[MAXN]=&#123;<span class="number">0</span>&#125;,w[MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> s[MAXN]=&#123;<span class="number">0</span>&#125;,s2[MAXN]=&#123;<span class="number">0</span>&#125;,</span><br><span class="line">dfn[MAXN]=&#123;<span class="number">0</span>&#125;,low[MAXN]=&#123;<span class="number">0</span>&#125;,indx=<span class="number">0</span>;</span><br><span class="line"><span class="type">int</span> color[MAXN]=&#123;<span class="number">0</span>&#125;,cnt[MAXN]=&#123;<span class="number">0</span>&#125;,sum=<span class="number">0</span>;</span><br><span class="line">stack&lt;<span class="type">int</span>&gt; st;</span><br><span class="line"><span class="type">bool</span> vis[MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">tarjan</span><span class="params">(<span class="type">int</span> u)</span></span>&#123;</span><br><span class="line">    dfn[u]=++indx;</span><br><span class="line">    low[u]=indx;</span><br><span class="line">    vis[u]=<span class="number">1</span>;</span><br><span class="line">    st.<span class="built_in">push</span>(u);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt;s[u];i++)&#123;</span><br><span class="line">        <span class="type">int</span> v=g[u][i];</span><br><span class="line">        <span class="keyword">if</span>(dfn[v]==<span class="number">0</span>)&#123;</span><br><span class="line">            <span class="built_in">tarjan</span>(v);</span><br><span class="line">            low[u]=<span class="built_in">min</span>(low[u],low[v]);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span>(vis[v])</span><br><span class="line">            low[u]=<span class="built_in">min</span>(low[u],low[v]);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">if</span>(dfn[u]==low[u])&#123;</span><br><span class="line">        color[u]=++sum;</span><br><span class="line">        vis[u]=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">while</span>(st.<span class="built_in">top</span>()!=u)&#123;</span><br><span class="line">            color[st.<span class="built_in">top</span>()]=sum;</span><br><span class="line">            vis[st.<span class="built_in">top</span>()]=<span class="number">0</span>;</span><br><span class="line">            st.<span class="built_in">pop</span>();</span><br><span class="line">        &#125;</span><br><span class="line">        st.<span class="built_in">pop</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> he[MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="type">bool</span> del[MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="type">bool</span> ze[MAXN]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">trans</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="keyword">if</span>(dfn[i]==<span class="number">0</span>)<span class="built_in">tarjan</span>(i);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)&#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">0</span>;j&lt;s[i];j++)&#123;</span><br><span class="line">            <span class="type">int</span> t=g[i][j];</span><br><span class="line">            <span class="keyword">if</span>(he[color[i]]==<span class="number">0</span>||he[color[i]]==i)</span><br><span class="line">                he[color[i]]=i;</span><br><span class="line">            <span class="keyword">else</span> del[i]=<span class="number">1</span>;</span><br><span class="line">            <span class="keyword">if</span>(color[t]==color[i])&#123;</span><br><span class="line">                <span class="keyword">if</span>(del[i])&#123;</span><br><span class="line">                    w[he[color[i]]]+=w[i];</span><br><span class="line">                    v[he[color[i]]]+=v[i];</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">else</span>&#123;</span><br><span class="line">                g2[he[color[i]]].<span class="built_in">push_back</span>(t);</span><br><span class="line">                s2[he[color[i]]]++;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        cnt[color[i]]++;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="built_in">memset</span>(vis,<span class="number">0</span>,<span class="built_in">sizeof</span>(vis));</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=sum;i++)</span><br><span class="line">        <span class="keyword">if</span>(cnt[i]&gt;<span class="number">1</span>&amp;&amp;!vis[he[i]])&#123;</span><br><span class="line">            vis[he[i]]=<span class="number">1</span>;</span><br><span class="line">            g2[<span class="number">0</span>].<span class="built_in">push_back</span>(he[i]);</span><br><span class="line">            s2[<span class="number">0</span>]++;</span><br><span class="line">        &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="keyword">if</span>(ze[i]&amp;&amp;!vis[he[color[i]]])&#123;</span><br><span class="line">            vis[he[color[i]]]=<span class="number">1</span>;</span><br><span class="line">            g2[<span class="number">0</span>].<span class="built_in">push_back</span>(i);</span><br><span class="line">            s2[<span class="number">0</span>]++;</span><br><span class="line">        &#125;</span><br><span class="line">    </span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> f[MAXN][MAXN][MAXM]=&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">dp</span><span class="params">(<span class="type">int</span> a,<span class="type">int</span> b,<span class="type">int</span> c)</span></span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(del[a])<span class="keyword">return</span> <span class="built_in">dp</span>(he[color[a]],b,c);</span><br><span class="line">    <span class="keyword">if</span>(f[a][b][c]!=<span class="number">-1</span>)<span class="keyword">return</span> f[a][b][c];</span><br><span class="line">    <span class="keyword">if</span>(c==<span class="number">0</span>)&#123;f[a][b][c]=<span class="number">0</span>;<span class="keyword">return</span> <span class="number">0</span>;&#125;</span><br><span class="line">    <span class="keyword">if</span>(b==<span class="number">0</span>)&#123;</span><br><span class="line">        <span class="keyword">if</span>(c&gt;=w[a])f[a][b][c]=v[a];</span><br><span class="line">        <span class="keyword">else</span> f[a][b][c]=<span class="number">0</span>;</span><br><span class="line">        <span class="keyword">return</span> f[a][b][c];</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    f[a][b][c]=<span class="built_in">dp</span>(a,<span class="number">0</span>,c);</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> j=<span class="number">0</span>;j&lt;=c-w[a];j++)</span><br><span class="line">        f[a][b][c]=<span class="built_in">max</span>(f[a][b][c],</span><br><span class="line">        <span class="built_in">dp</span>(a,b<span class="number">-1</span>,c-j)+<span class="built_in">dp</span>(g2[a][b<span class="number">-1</span>],s2[g2[a][b<span class="number">-1</span>]],j));</span><br><span class="line">    <span class="keyword">return</span> f[a][b][c];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="built_in">memset</span>(f,<span class="number">-1</span>,<span class="built_in">sizeof</span>(f));</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;w[i]);</span><br><span class="line">        </span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;v[i]);</span><br><span class="line">    </span><br><span class="line">    <span class="type">int</span> a;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">1</span>;i&lt;=n;i++)&#123;</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>,&amp;a);</span><br><span class="line">        <span class="keyword">if</span>(a!=<span class="number">0</span>)&#123;</span><br><span class="line">            g[a].<span class="built_in">push_back</span>(i);</span><br><span class="line">            s[a]++; </span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span> ze[i]=<span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="built_in">trans</span>();<span class="comment">//缩点</span></span><br><span class="line">    </span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%d\n&quot;</span>,<span class="built_in">dp</span>(<span class="number">0</span>,s2[<span class="number">0</span>],m));</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://salty-frankenstein.github.io/history/2018/11/06/%E3%80%90%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E3%80%91%E6%A0%91%E5%BD%A2DP/" data-id="cuidED5Mnlk9HJOEychjj1gw0" data-title="【动态规划】树形DP" class="article-share-link"><span class="fa fa-share">Teilen</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/OI/" rel="tag">OI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" rel="tag">动态规划</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/history/tags/%E6%A0%91%E5%BD%A2DP/" rel="tag">树形DP</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/history/2018/11/11/%E3%80%90NOIP2018%E3%80%91NOIP2018%E6%B8%B8%E8%AE%B0/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Neuer</strong>
+      <div class="article-nav-title">
+        
+          【NOIP2018】NOIP2018游记
+        
+      </div>
+    </a>
+  
+  
+    <a href="/history/2018/10/22/%E3%80%90%E6%A8%A1%E6%9D%BF%E3%80%91Tarjan/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Älter</strong>
+      <div class="article-nav-title">【模板】Tarjan</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Kategorien</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/history/categories/OI/">OI</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%B0%8F%E8%AF%BE%E5%A0%82/">小课堂</a></li><li class="category-list-item"><a class="category-list-link" href="/history/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/">开发笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/C/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/DirectX/" rel="tag">DirectX</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" rel="tag">Fr2D开发笔记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI/" rel="tag">OI</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" rel="tag">OI游记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/Tarjan/" rel="tag">Tarjan</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/bfs/" rel="tag">bfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/dfs/" rel="tag">dfs</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" rel="tag">二分图匹配</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" rel="tag">二分答案</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%88%86%E5%9D%97/" rel="tag">分块</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" rel="tag">前向星</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" rel="tag">前缀和</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" rel="tag">动态规划</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" rel="tag">匈牙利算法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%8C%BA%E9%97%B4DP/" rel="tag">区间DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag">图形学</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%9B%BE%E8%AE%BA/" rel="tag">图论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%A0%86/" rel="tag">堆</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" rel="tag">字符串</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%AF%B9%E6%8B%8D/" rel="tag">对拍</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" rel="tag">并查集</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" rel="tag">归并排序</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" rel="tag">快速幂</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%90%9C%E7%B4%A2/" rel="tag">搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%99%E7%A8%8B/" rel="tag">教程</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%95%B0%E8%AE%BA/" rel="tag">数论</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" rel="tag">最小生成树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" rel="tag">最短路</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E8%AE%B0/" rel="tag">杂记</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%9D%82%E9%A2%98/" rel="tag">杂题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91/" rel="tag">树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E5%BD%A2DP/" rel="tag">树形DP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" rel="tag">树状数组</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%8B%9F/" rel="tag">模拟</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E6%A8%A1%E6%9D%BF/" rel="tag">模板</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" rel="tag">线段树</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" rel="tag">网络流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" rel="tag">记忆化搜索</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%80%92%E5%BD%92/" rel="tag">递归</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%A2%98%E5%BA%93/" rel="tag">题库</a></li><li class="tag-list-item"><a class="tag-list-link" href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" rel="tag">高精度</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/history/tags/C/" style="font-size: 18.18px;">C++</a> <a href="/history/tags/DirectX/" style="font-size: 12.73px;">DirectX</a> <a href="/history/tags/Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/" style="font-size: 12.73px;">Fr2D开发笔记</a> <a href="/history/tags/OI/" style="font-size: 20px;">OI</a> <a href="/history/tags/OI%E6%B8%B8%E8%AE%B0/" style="font-size: 10.91px;">OI游记</a> <a href="/history/tags/Tarjan/" style="font-size: 10px;">Tarjan</a> <a href="/history/tags/bfs/" style="font-size: 10px;">bfs</a> <a href="/history/tags/dfs/" style="font-size: 11.82px;">dfs</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E5%9B%BE%E5%8C%B9%E9%85%8D/" style="font-size: 10.91px;">二分图匹配</a> <a href="/history/tags/%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88/" style="font-size: 10px;">二分答案</a> <a href="/history/tags/%E5%88%86%E5%9D%97/" style="font-size: 10px;">分块</a> <a href="/history/tags/%E5%89%8D%E5%90%91%E6%98%9F/" style="font-size: 10px;">前向星</a> <a href="/history/tags/%E5%89%8D%E7%BC%80%E5%92%8C/" style="font-size: 10.91px;">前缀和</a> <a href="/history/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" style="font-size: 16.36px;">动态规划</a> <a href="/history/tags/%E5%8C%88%E7%89%99%E5%88%A9%E7%AE%97%E6%B3%95/" style="font-size: 10px;">匈牙利算法</a> <a href="/history/tags/%E5%8C%BA%E9%97%B4DP/" style="font-size: 10.91px;">区间DP</a> <a href="/history/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" style="font-size: 12.73px;">图形学</a> <a href="/history/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 14.55px;">图论</a> <a href="/history/tags/%E5%A0%86/" style="font-size: 10px;">堆</a> <a href="/history/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" style="font-size: 12.73px;">字符串</a> <a href="/history/tags/%E5%AF%B9%E6%8B%8D/" style="font-size: 10px;">对拍</a> <a href="/history/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/" style="font-size: 12.73px;">并查集</a> <a href="/history/tags/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/" style="font-size: 10px;">归并排序</a> <a href="/history/tags/%E5%BF%AB%E9%80%9F%E5%B9%82/" style="font-size: 10px;">快速幂</a> <a href="/history/tags/%E6%90%9C%E7%B4%A2/" style="font-size: 12.73px;">搜索</a> <a href="/history/tags/%E6%95%99%E7%A8%8B/" style="font-size: 17.27px;">教程</a> <a href="/history/tags/%E6%95%B0%E8%AE%BA/" style="font-size: 11.82px;">数论</a> <a href="/history/tags/%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91/" style="font-size: 10px;">最小生成树</a> <a href="/history/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/" style="font-size: 10px;">最短路</a> <a href="/history/tags/%E6%9D%82%E8%AE%B0/" style="font-size: 13.64px;">杂记</a> <a href="/history/tags/%E6%9D%82%E9%A2%98/" style="font-size: 12.73px;">杂题</a> <a href="/history/tags/%E6%A0%91/" style="font-size: 10px;">树</a> <a href="/history/tags/%E6%A0%91%E5%BD%A2DP/" style="font-size: 10px;">树形DP</a> <a href="/history/tags/%E6%A0%91%E7%8A%B6%E6%95%B0%E7%BB%84/" style="font-size: 10px;">树状数组</a> <a href="/history/tags/%E6%A8%A1%E6%8B%9F/" style="font-size: 10.91px;">模拟</a> <a href="/history/tags/%E6%A8%A1%E6%9D%BF/" style="font-size: 19.09px;">模板</a> <a href="/history/tags/%E7%BA%BF%E6%AE%B5%E6%A0%91/" style="font-size: 15.45px;">线段树</a> <a href="/history/tags/%E7%BD%91%E7%BB%9C%E6%B5%81/" style="font-size: 11.82px;">网络流</a> <a href="/history/tags/%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2/" style="font-size: 10px;">记忆化搜索</a> <a href="/history/tags/%E9%80%92%E5%BD%92/" style="font-size: 11.82px;">递归</a> <a href="/history/tags/%E9%A2%98%E5%BA%93/" style="font-size: 10px;">题库</a> <a href="/history/tags/%E9%AB%98%E7%B2%BE%E5%BA%A6/" style="font-size: 10px;">高精度</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archiv</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/12/">December 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/08/">August 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2019/07/">July 2019</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/11/">November 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/10/">October 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/08/">August 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/07/">July 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/06/">June 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/05/">May 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/04/">April 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/03/">March 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/02/">February 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2018/01/">January 2018</a></li><li class="archive-list-item"><a class="archive-list-link" href="/history/archives/2017/12/">December 2017</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">letzter Beitrag</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/history/2019/12/06/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91SICP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%88%E5%BA%8F%EF%BC%89/">【杂记】SICP学习笔记（序）</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/04/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89/">【Fr2D开发笔记】四、图形、位图和文本渲染</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/03/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/">【Fr2D开发笔记】三、Direct2D初始化</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91Fr2D%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89/">【Fr2D开发笔记】二、创建Window</a>
+          </li>
+        
+          <li>
+            <a href="/history/2019/08/02/%E3%80%90%E6%9D%82%E8%AE%B0%E3%80%91%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E8%AE%B0/">【杂记】博客搭建记</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2025 Frankenstein<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/history/" class="mobile-nav-link">Home</a>
+  
+    <a href="/history/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/history/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/history/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/history/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
